@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+@page { size: letter; margin: 0.4in; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #111; }
+.sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; }
+.card { border: 1.5px dashed #555; border-radius: 8px; padding: 0.15in 0.18in; break-inside: avoid; page-break-inside: avoid;
+  height: 4.6in; box-sizing: border-box; display: flex; flex-direction: column; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #4b5320; padding-bottom: 4px; }
+.cs { font-size: 22px; font-weight: bold; }
+.team { font-size: 13px; color: #333; }
+.inc { font-size: 11px; color: #4b5320; font-weight: bold; margin-top: 2px; }
+.qrs { display: flex; justify-content: space-around; margin: 6px 0 2px; }
+.qrs figure { margin: 0; text-align: center; }
+.qr svg { width: 1.6in; height: 1.6in; display: block; margin: 0 auto; }
+figcaption { font-size: 10px; font-weight: bold; }
+.addr { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 15px; text-align: center; word-break: break-all; }
+ol { margin: 6px 0 0 16px; padding: 0; font-size: 11px; }
+.small { font-size: 11px; color: #333; margin-top: auto; }
+.noprint { margin: 10px; font-size: 14px; }
+@media print { .noprint { display: none; } }

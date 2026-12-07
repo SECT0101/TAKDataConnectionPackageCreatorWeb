@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - TDCPC Web</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/login.js" defer></script>
+</head>
+<body class="loginpage">
+<header class="banner">
+  <img class="banner-patch" src="/static/patch-160.png" alt="TDCPC">
+  <div class="banner-text">
+    <div class="banner-title">TAK DATA CONNECTION PACKAGE CREATOR</div>
+    <div class="banner-sub">&gt; TDCPC Web_ &nbsp; sign in</div>
+  </div>
+  <img class="banner-round" src="/static/round-160.png" alt="TAK the Planet">
+</header>
+<main>
+  <form class="loginbox" id="login" autocomplete="on">
+    <img src="/static/patch-420.png" alt="" class="loginpatch">
+    <label for="user">User name</label>
+    <input type="text" id="user" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+    <div class="errors" id="err" hidden></div>
+    <button type="submit" class="primary">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

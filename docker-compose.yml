@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# TDCPC Web. install-tdcpc-web.sh puts this in /opt/tdcpc-web, writes tdcpc-web.env and .env next to it,
+# and runs it.
+name: tdcpc-web
+services:
+  tdcpc-web:
+    build: .
+    image: tdcpc-web:2.0.1
+    container_name: tdcpc-web
+    restart: unless-stopped
+    # Host network so the app can reach TAK Server's admin port on 127.0.0.1:8443.
+    # The app itself listens on 127.0.0.1 only; Caddy (with Authentik) is the way in.
+    network_mode: host
+    env_file: tdcpc-web.env
+    volumes:
+      - ./data:/data
+      # TAK_REAL = /opt/tak with any symlink resolved (container TAK Server on arm64); set in .env
+      - ${TAK_REAL:-/opt/tak}/CoreConfig.xml:/tak/CoreConfig.xml:ro
+      - ${TAK_REAL:-/opt/tak}/certs/files:/tak/certs/files:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH]   # read TAK Server's certificate files, nothing else
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAK check-in</title>
+<link rel="icon" href="/kiosk/a/favicon.png">
+<script src="/kiosk/a/theme.js"></script>
+<link rel="stylesheet" href="/kiosk/a/app.css">
+<link rel="stylesheet" href="/kiosk/a/kiosk.css">
+</head>
+<body class="kiosk">
+<header class="kiosk-head"><img src="/kiosk/a/patch-160.png" alt=""><div><div class="kiosk-title">TAK CHECK-IN</div><div class="kiosk-sub" id="k-sub"></div></div></header>
+<main>
+  <section id="k-form">
+    <h1>Get your TAK connection</h1>
+    <label>Your name<input type="text" id="k-name" autocomplete="off" maxlength="60" placeholder="First and last name"></label>
+    <label>Your callsign<input type="text" id="k-callsign" autocomplete="off" maxlength="30" placeholder="e.g. MEDIC-21"></label>
+    <button type="button" class="primary big" id="k-go">Get my QR code</button>
+    <div class="status" id="k-status"></div>
+  </section>
+  <section id="k-result" hidden>
+    <h1 id="k-cs"></h1>
+    <div class="k-qrs">
+      <figure><div class="qr" id="k-qr-atak"></div><figcaption><b>Android (ATAK)</b><br>In ATAK, scan this code and tap Import.</figcaption></figure>
+      <figure><div class="qr" id="k-qr-ios"></div><figcaption><b>iPhone (iTAK) or other</b><br>Scan with the camera, open the download, share it to iTAK.</figcaption></figure>
+    </div>
+    <div class="k-addr">Or type: <code id="k-addr"></code></div>
+    <button type="button" class="primary big" id="k-next">Done: next person</button>
+    <div class="muted" id="k-timer"></div>
+  </section>
+  <section id="k-stopped" hidden><h1>Check-in is closed</h1><p>Ask the TAK staff for help.</p></section>
+</main>
+<script src="/kiosk/a/kiosk.js"></script>
+</body>
+</html>

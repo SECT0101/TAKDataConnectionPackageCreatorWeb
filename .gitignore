@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+dist/
+data/
+tdcpc-web.env
+.env
+docker-compose.override.yml
+tls/

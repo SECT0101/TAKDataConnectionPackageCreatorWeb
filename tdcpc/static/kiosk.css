@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* the kiosk has no sign-in, so its font comes from the kiosk's own asset path */
+@font-face { font-family: "TDCPC Mono"; src: url("/kiosk/a/dejavu-sans-mono-bold.ttf") format("truetype"); font-weight: bold; }
+body.kiosk { min-height: 100vh; }
+.kiosk-head { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: linear-gradient(90deg, var(--ink), var(--od-dark)); color: var(--tan); border-bottom: 3px solid var(--coyote); }
+.kiosk-head img { width: 56px; }
+.kiosk-title { font: bold 24px var(--mono); }
+.kiosk-sub { font-size: 14px; color: var(--tan-light); }
+body.kiosk main { max-width: 760px; margin: 0 auto; padding: 18px; text-align: center; }
+body.kiosk h1 { font-size: 28px; margin: 10px 0 18px; }
+#k-form label { display: block; text-align: left; font-size: 18px; font-weight: 600; margin: 12px 0; }
+#k-form input { display: block; width: 100%; font-size: 24px; padding: 12px; margin-top: 6px; }
+body.kiosk button.big { width: 100%; font-size: 22px; padding: 16px; margin-top: 16px; }
+.k-qrs { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+.k-qrs figure { margin: 0; width: 320px; }
+.k-qrs .qr svg { width: 300px; height: 300px; background: #fff; border-radius: 6px; }
+.k-qrs figcaption { font-size: 15px; margin-top: 6px; }
+.k-addr { font-size: 18px; margin: 14px 0; }
+.k-addr code { font-size: 20px; }
+#k-status { font-size: 18px; margin-top: 10px; }

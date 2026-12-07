@@ -1,0 +1,21 @@
+# Changelog
+
+TDCPC Web versions. Newest first.
+
+## 2.0.1
+First release: the Web Edition of TAK Data Connection Package Creator, for infra-TAK and plain TAK Servers. (2.0.0 was a test build that was never published.)
+
+- Builds the same packages as the desktop TAK Data Connection Package Creator (checked file for file) and opens packages the same way
+- Onboard tab: certificate, package and QR code in one step, with certificate lifetimes from 7 days to 2 years and printable QR cards
+- Kiosk mode, onboarding presets and roster import from Excel or CSV
+- Download links and QR codes for 1-5 downloads and 1 hour, 24 hours or 7 days; link previews in texts and chat apps do not use them up
+- Incidents: check-in status, and Close incident cancels links, revokes certificates and deletes packages
+- TAK Users tab: Authentik users, issued certificates and certificate files in one list; groups (read, write or both) and role, new groups, Add to Authentik
+- User certificates signed by the TAK Server's CA, device certificates from a list, Test, Revoke (with undo until applied) and Renew
+- Auto-fill from the TAK Server it runs on, the TAK Server certificate password kept on the server, and publishing to TAK Server
+- Sign-in through Authentik (authentik Admins only) on infra-TAK, or TDCPC Web's own admin accounts and HTTPS on a plain TAK Server
+- Each admin sees only their own profiles, packages, incidents and kiosks; Share gives one to other admins
+- Encrypted backup and restore, activity log, status strip, Day, Night and device themes, phone and tablet layout
+- Excel (.xlsx) templates with drop-downs, Help and Examples sheets
+- One installer file: installs, updates (keeps data) and uninstalls; Docker image for amd64 and arm64
+- Security: reachable only through Caddy and Authentik (or its own HTTPS front door), limits on requests from anyone not signed in, uploaded certificates checked in a separate process, and the container runs without root whenever it can

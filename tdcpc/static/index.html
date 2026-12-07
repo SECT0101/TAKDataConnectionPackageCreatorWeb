@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDCPC Web</title>
+<link rel="icon" href="/static/favicon.png">
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="banner">
+  <img class="banner-patch" src="/static/patch-160.png" alt="TDCPC">
+  <div class="banner-text">
+    <div class="banner-title">TAK DATA CONNECTION PACKAGE CREATOR</div>
+    <div class="banner-sub">&gt; TDCPC Web v<span id="version"></span>_ &nbsp; servers &nbsp;|&nbsp; certificates &nbsp;|&nbsp; settings &nbsp;|&nbsp; maps &amp; files</div>
+  </div>
+  <img class="banner-round" src="/static/round-160.png" alt="TAK the Planet">
+</header>
+
+<div class="notice"><span class="notice-text"><b>Caution:</b> a TAK data package stores the certificate passwords in plain text. Handle the .zip like a key: share it only with the person it is for.</span>
+  <div class="notice-user">Signed in as <b id="user"></b> &nbsp;·&nbsp; <button type="button" class="link" id="btn-about">About</button><span id="logout-wrap" hidden> &nbsp;·&nbsp; <button type="button" class="link" id="btn-logout">Sign out</button></span>
+    &nbsp;·&nbsp; <select id="theme-pick" aria-label="Theme" title="Device follows this computer's light/dark setting"><option value="auto">Theme: device</option><option value="light">Theme: day</option><option value="dark">Theme: night</option></select></div></div>
+
+<section class="packagebar">
+  <label>Package name: <input type="text" id="pkg-name" placeholder="(uses the first connection name)" maxlength="120"></label>
+  <label class="check"><input type="checkbox" id="pkg-delete"> Delete the package from the device after import</label>
+  <label class="check"><input type="checkbox" id="pkg-widget"> Show the server connection widget (ATAK)</label>
+  <span class="actions">
+    <button type="button" id="btn-new">New</button>
+    <button type="button" id="btn-open">Open package...</button>
+    <button type="button" id="btn-profiles">Profiles...</button>
+    <button type="button" class="primary" id="btn-build">Build Package</button>
+  </span>
+  <input type="file" id="open-file" accept=".zip,application/zip" hidden>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-tab="onboard">Onboard</button>
+  <button type="button" data-tab="servers" class="active">Servers</button>
+  <button type="button" data-tab="users">TAK Users</button>
+  <button type="button" data-tab="incidents">Incidents</button>
+  <button type="button" data-tab="files">Files</button>
+  <button type="button" data-tab="quick">Quick Settings</button>
+  <button type="button" data-tab="all">All Settings</button>
+  <button type="button" data-tab="batch">Batch</button>
+  <button type="button" data-tab="preview">Preview</button>
+  <button type="button" data-tab="qr">QR Code</button>
+  <button type="button" data-tab="packages">Packages</button>
+  <button type="button" data-tab="settings">Settings</button>
+</nav>
+
+<main>
+<div class="statusstrip" id="tak-strip" hidden></div>
+<datalist id="incident-list"></datalist>
+<datalist id="user-list"></datalist>
+
+<!-- ======================= Onboard ======================= -->
+<section class="tab" id="tab-onboard" hidden>
+  <div class="note">One person or device at a time, fast: a certificate signed by this TAK Server, a package with it, and a download link with a QR code to scan. A user TAK Server already knows keeps their groups; a new user gets the groups picked here.</div>
+  <div class="btnrow obtools">
+    <label>Preset: <select id="ob-preset"><option value="">(none)</option></select></label>
+    <button type="button" id="ob-preset-save">Save as preset...</button>
+    <button type="button" id="ob-preset-del" disabled>Delete preset</button>
+    <span class="spacer"></span>
+    <button type="button" id="ob-roster">Roster from a list...</button>
+    <a class="button" href="/api/templates/roster.xlsx" download>Roster template (Excel)...</a>
+    <button type="button" id="ob-kiosk">Kiosk mode...</button>
+  </div>
+  <input type="file" id="ob-roster-file" accept=".xlsx,.csv" hidden>
+  <div class="onboard">
+    <div class="ob-form">
+      <div class="grid2">
+        <label for="ob-user">User name:</label><input type="text" id="ob-user" class="w200" list="user-list" autocomplete="off" placeholder="e.g. jdoe">
+        <span></span><span class="muted" id="ob-userinfo"></span>
+        <label for="ob-device">Device:</label><input type="text" id="ob-device" class="w160" maxlength="32" autocomplete="off" placeholder="(optional, e.g. firestick)">
+        <label for="ob-callsign">Callsign:</label><input type="text" id="ob-callsign" class="w160" autocomplete="off">
+        <label for="ob-team">Team:</label><select id="ob-team"></select>
+        <label for="ob-role">Role:</label><select id="ob-role"></select>
+        <label for="ob-days">Certificate good for:</label><span id="ob-days-box"></span>
+        <label for="ob-incident">Incident:</label><span id="ob-incident-box"></span>
+        <label>Package:</label>
+        <span><label class="radio"><input type="radio" name="ob-base" value="tak" checked> This TAK Server only</label>
+          <label class="radio"><input type="radio" name="ob-base" value="tabs"> Servers, files and settings from the other tabs</label></span>
+        <label>Download link:</label>
+        <span><select id="ob-uses"></select> good for <select id="ob-hours"></select></span>
+      </div>
+      <div id="ob-groups" hidden></div>
+      <div class="btnrow"><button type="button" class="primary big" id="ob-go">Onboard</button> <span class="status" id="ob-status"></span></div>
+    </div>
+    <div class="ob-result" id="ob-result"><div class="muted">The QR code to scan shows here.</div></div>
+  </div>
+  <h3>Onboarded here this session</h3>
+  <div class="btnrow"><button type="button" id="ob-print-all" disabled>Print cards for all of them</button> <button type="button" id="ob-clear-list">Clear the list</button></div>
+  <table class="list" id="ob-done"><thead><tr><th>Callsign</th><th>User</th><th>Certificate</th><th>Link</th><th></th></tr></thead><tbody></tbody></table>
+</section>
+
+<!-- ======================= Incidents ======================= -->
+<section class="tab" id="tab-incidents" hidden>
+  <div class="note">Everything you issued under an incident name: certificates you (and your kiosks) made, your packages and their download links. Each admin sees and closes only their own. When the incident is over, cancel its links, revoke its certificates (applied with a TAK Server restart) and delete its packages in one go.</div>
+  <div class="btnrow"><button type="button" id="inc-refresh">Refresh</button></div>
+  <div id="inc-list"></div>
+</section>
+
+<!-- ======================= Servers ======================= -->
+<section class="tab" id="tab-servers">
+  <div class="split">
+    <div class="split-left">
+      <div class="label">Server connections in this package:</div>
+      <select id="sv-list" size="10"></select>
+      <div class="btnrow">
+        <button type="button" id="sv-add">Add</button>
+        <button type="button" id="sv-copy">Copy</button>
+        <button type="button" id="sv-remove">Remove</button>
+        <button type="button" id="sv-up">Up</button>
+        <button type="button" id="sv-down">Down</button>
+      </div>
+      <button type="button" class="wide tak-only" id="sv-add-tak">Add this TAK Server</button>
+      <div class="note tak-only" id="sv-tak-note"></div>
+    </div>
+    <div class="split-right" id="sv-editor">
+      <div class="empty" id="sv-empty">No server connections yet. Click <b>Add</b>, or leave the list empty for a package with only files or settings.</div>
+      <div class="grid2" id="sv-form">
+        <label for="sv-desc">Connection name:</label><input type="text" id="sv-desc" maxlength="100">
+        <label for="sv-host">Server address:</label><div><input type="text" id="sv-host" maxlength="253"><div class="note">Host name or IP only, e.g. tak.example.com or 203.0.113.10</div></div>
+        <label for="sv-port">Port:</label>
+        <div class="row"><input type="number" id="sv-port" min="1" max="65535" class="port"> <span>Protocol:</span>
+          <select id="sv-proto">
+            <option value="ssl">ssl  (TLS, port 8089)</option>
+            <option value="tcp">tcp  (no encryption, port 8087)</option>
+            <option value="quic">quic (ATAK 5.x, port 8090)</option>
+          </select></div>
+        <span class="lbl tls">Sign-in:</span>
+        <div class="tls">
+          <label class="radio"><input type="radio" name="sv-auth" value="cert" id="sv-auth-cert"> Client certificate (.p12 for this user)</label>
+          <label class="radio"><input type="radio" name="sv-auth" value="enroll" id="sv-auth-enroll"> Certificate enrollment (user name + password)</label>
+        </div>
+        <span class="lbl tls">CA trust store:</span><div class="tls filepick" id="sv-ca"></div>
+        <label class="tls" for="sv-ca-pw">CA password:</label><div class="tls pw" id="sv-ca-pwbox"></div>
+        <span class="tls"></span><div class="tls status" id="sv-ca-status"></div>
+        <span class="lbl tls cert">Client certificate:</span><div class="tls cert filepick" id="sv-client"></div>
+        <label class="tls cert" for="sv-client-pw">Client password:</label><div class="tls cert pw" id="sv-client-pwbox"></div>
+        <span class="tls cert"></span><div class="tls cert status" id="sv-client-status"></div>
+        <fieldset class="access" id="sv-access">
+          <legend id="ac-title">TAK Server access</legend>
+          <div id="ac-body"></div>
+        </fieldset>
+        <label class="tls enroll" for="sv-user">User name (optional):</label><input class="tls enroll" type="text" id="sv-user" maxlength="200" autocomplete="off">
+        <label class="tls enroll" for="sv-enroll-pw">Password (optional):</label><div class="tls enroll pw"><input type="password" id="sv-enroll-pw" autocomplete="new-password"></div>
+        <span class="tls enroll"></span><div class="tls enroll note">Leave these blank and ATAK asks each person for their own user name and password when it connects. Whatever you type here is stored in the package in plain text.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TAK Users ======================= -->
+<section class="tab" id="tab-users" hidden>
+  <div class="note">Everyone TAK Server knows: users in Authentik, certificates TAK Server issued (enrollment, TAK Portal) and certificate files on the server, matched by name the way TAK Server matches them. Groups come from Authentik when the user is there, else from TAK Server's own user file (UserAuthenticationFile.xml), where makeCert.sh and UserManager certmod put them. Change a user's groups (channels) and role here, or move a certificate user into Authentik with Add to Authentik.</div>
+  <div class="btnrow">
+    <label>Search: <input type="search" id="tu-search"></label>
+    <label class="check"><input type="checkbox" id="tu-missing"> Only users not in Authentik</label>
+    <button type="button" id="tu-refresh">Refresh</button>
+    <span class="count" id="tu-count"></span>
+  </div>
+  <div class="errors" id="tu-notes" hidden></div>
+  <div class="revokebar" id="tu-revoke" hidden></div>
+  <div class="expirybar" id="tu-expiry" hidden></div>
+  <div class="scrollbox"><table class="list" id="tu-table"><thead><tr><th>User</th><th>Groups (channels)</th><th>Role</th><th id="tu-col-where">Authentik</th><th>Certificate</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="empty" id="tu-empty">Loading...</div></div>
+  <details id="tu-revoked" hidden><summary>Revoked certificates</summary><div id="tu-revoked-body"></div></details>
+</section>
+
+<!-- ======================= Files ======================= -->
+<section class="tab" id="tab-files" hidden>
+  <div class="note">Maps and other files to send with the package (optional): KML / KMZ, GeoTIFF, MBTiles / SQLite maps, overlays, icon sets, CoT .xml, PDFs, photos... anything ATAK, WinTAK or iTAK can import. Drag files here or use the buttons. A package can be only files, with no server at all.</div>
+  <div class="drop" id="files-drop">
+    <table class="list" id="files-table"><thead><tr><th class="cb"></th><th>File</th><th class="num">Size</th></tr></thead><tbody></tbody></table>
+    <div class="empty" id="files-empty">No files. Drop files here.</div>
+  </div>
+  <div class="btnrow">
+    <button type="button" id="files-add">Add files...</button>
+    <button type="button" id="files-add-folder">Add a folder...</button>
+    <button type="button" id="files-remove">Remove</button>
+    <button type="button" id="files-clear">Clear</button>
+    <span class="progress" id="files-progress"></span>
+  </div>
+  <input type="file" id="files-input" multiple hidden>
+  <input type="file" id="files-folder" webkitdirectory multiple hidden>
+</section>
+
+<!-- ======================= Quick Settings ======================= -->
+<section class="tab" id="tab-quick" hidden>
+  <div class="note">Common ATAK settings, all optional. Nothing here goes into the package unless you turn it on: tick <b>Include</b> for each setting you want to set; everything else stays as it is on the device. Lock = grayed out on the device; Hide = removed from its settings menu. These are ATAK settings: WinTAK and iTAK use the server and certificates but ignore most of them. For a different callsign/team/role per person, use the Batch tab.</div>
+  <label class="check big"><input type="checkbox" id="quick-on"> Set ATAK settings from this tab</label>
+  <table class="form" id="quick-table"><thead><tr><th class="cb">Include</th><th>Setting</th><th>Value</th><th class="cb">Lock</th><th class="cb">Hide</th></tr></thead><tbody></tbody></table>
+</section>
+
+<!-- ======================= All Settings ======================= -->
+<section class="tab" id="tab-all" hidden>
+  <div class="btnrow">
+    <label>Search: <input type="search" id="all-search"></label>
+    <label>Category: <select id="all-cat"></select></label>
+    <label class="check"><input type="checkbox" id="all-only"> Only what this package sets</label>
+    <span class="count" id="all-count"></span>
+  </div>
+  <div class="scrollbox"><table class="list" id="all-table"><thead><tr><th>Setting</th><th>Value</th><th class="cb">Lock</th><th class="cb">Hide</th><th>Category</th><th>Key</th></tr></thead><tbody></tbody></table></div>
+  <fieldset class="editor">
+    <legend>Selected setting</legend>
+    <div><b id="ed-title">Pick a setting from the list.</b> <span class="muted" id="ed-key"></span></div>
+    <div class="btnrow">
+      <span id="ed-value-wrap">Value: <select id="ed-combo"></select><input type="text" id="ed-text"></span>
+      <button type="button" id="ed-clear">Don't change</button>
+      <label class="check"><input type="checkbox" id="ed-lock"> Lock (gray out)</label>
+      <label class="check"><input type="checkbox" id="ed-hide"> Hide from menu</label>
+    </div>
+    <div class="muted" id="ed-note"></div>
+  </fieldset>
+  <div class="btnrow">
+    <span>Add a setting by key:</span> <input type="text" id="cu-key" class="w200">
+    <span>value:</span> <input type="text" id="cu-value" class="w160">
+    <select id="cu-type"><option>String</option><option>Boolean</option><option>Integer</option><option>Long</option><option>Float</option></select>
+    <button type="button" id="cu-add">Add</button>
+    <span class="note inline">(for keys not in the list, e.g. from a newer ATAK or a plugin)</span>
+  </div>
+</section>
+
+<!-- ======================= Batch ======================= -->
+<section class="tab" id="tab-batch" hidden>
+  <div class="note">One package per person, all with the same servers, files and settings from the other tabs, but each with their own client certificate, callsign, team and role. Leave the certificate blank for enrollment servers. A blank certificate password uses the one on the Servers tab. Each package is named after the callsign.</div>
+  <div class="scrollbox"><table class="list edit" id="batch-table"><thead><tr><th class="cb"></th><th>Client certificate (.p12)</th><th>Callsign</th><th>Team</th><th>Role</th><th>Cert password (blank = Servers tab)</th></tr></thead><tbody></tbody></table>
+  <div class="empty" id="batch-empty">No people yet. Add certificates, pick them from the TAK Server, or import a list (Excel or CSV).</div></div>
+  <div class="btnrow">
+    <button type="button" id="batch-add">Add certificates...</button>
+    <button type="button" class="tak-only" id="batch-add-tak">From TAK Server...</button>
+    <button type="button" id="batch-row">Add a row</button>
+    <button type="button" id="batch-csv">Import list...</button>
+    <a class="button" href="/api/templates/batch.xlsx" download>List template (Excel)...</a>
+    <button type="button" class="tak-only" id="batch-devices">Device certificates from a list...</button>
+    <a class="button tak-only" href="/api/templates/devices.xlsx" download>Device list template (Excel)...</a>
+    <button type="button" id="batch-remove">Remove selected</button>
+    <button type="button" id="batch-clear">Clear</button>
+    <span class="spacer"></span>
+    <button type="button" class="primary" id="batch-build">Build All Packages</button>
+  </div>
+  <input type="file" id="batch-certs" accept=".p12,.pfx" multiple hidden>
+  <input type="file" id="batch-csvfile" accept=".xlsx,.csv" hidden>
+  <input type="file" id="batch-devfile" accept=".xlsx,.csv" hidden>
+</section>
+
+<!-- ======================= Preview ======================= -->
+<section class="tab" id="tab-preview" hidden>
+  <div class="btnrow">
+    <span class="note inline">Exactly what goes into the .zip: the file list, the manifest and the ATAK preferences file.</span>
+    <button type="button" id="pv-refresh">Refresh</button>
+    <label class="check"><input type="checkbox" id="pv-showpw"> Show passwords</label>
+  </div>
+  <div class="errors" id="pv-errors" hidden></div>
+  <table class="list" id="pv-entries"><thead><tr><th>In the zip</th><th>From</th><th class="num">Size</th></tr></thead><tbody></tbody></table>
+  <h3>MANIFEST/manifest.xml</h3>
+  <pre id="pv-manifest"></pre>
+  <h3 id="pv-pref-title">Preferences (.pref)</h3>
+  <pre id="pv-pref"></pre>
+</section>
+
+<!-- ======================= QR ======================= -->
+<section class="tab" id="tab-qr" hidden>
+  <div class="note">Let a phone add a server by scanning: in iTAK or ATAK, add a new server connection and use its QR scan option. The codes carry the address only (and for ATAK the enrollment user name and password), not certificates.</div>
+  <div class="btnrow"><label>Server: <select id="qr-server"></select></label></div>
+  <div class="qrgrid">
+    <div class="qrcard">
+      <h3>iTAK</h3>
+      <div class="note">Name, address, port and protocol. iTAK then asks for the user name and password.</div>
+      <img id="qr-itak" alt="" hidden>
+      <div class="mono" id="qr-itak-text"></div>
+      <button type="button" id="qr-itak-png">Save as PNG...</button>
+    </div>
+    <div class="qrcard">
+      <h3>ATAK</h3>
+      <div class="note">ATAK's enrollment link needs a user name and password. They are not saved anywhere, but anyone who scans the code can read them.</div>
+      <div class="grid2 small">
+        <label for="qr-user">User name:</label><input type="text" id="qr-user" autocomplete="off">
+        <label for="qr-pass">Password:</label><input type="password" id="qr-pass" autocomplete="new-password">
+      </div>
+      <img id="qr-atak" alt="" hidden>
+      <div class="mono" id="qr-atak-text"></div>
+      <button type="button" id="qr-atak-png">Save as PNG...</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Packages ======================= -->
+<section class="tab" id="tab-packages" hidden>
+  <h3>Built packages <span class="muted" id="pk-keep"></span></h3>
+  <div class="note">Your packages and the ones other admins shared with you. Use Share to give one of yours to another admin.</div>
+  <div class="scrollbox"><table class="list" id="pk-table"><thead><tr><th>Package</th><th>Built by</th><th>Built</th><th class="num">Size</th><th>On TAK Server</th><th></th></tr></thead><tbody></tbody></table>
+  <div class="empty" id="pk-empty">No packages of yours kept on the server.</div></div>
+  <div class="tak-only">
+    <h3>Data packages on TAK Server <button type="button" id="pk-tak-refresh">Refresh</button></h3>
+    <div class="note">What ATAK users see under the server's data packages. Packages published by TDCPC Web show "TDCPC-Web" as creator.</div>
+    <div class="scrollbox"><table class="list" id="pk-tak"><thead><tr><th>Name</th><th>Creator</th><th>Uploaded</th><th class="num">Size</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="empty" id="pk-tak-empty"></div></div>
+  </div>
+</section>
+
+<!-- ======================= Settings ======================= -->
+<section class="tab" id="tab-settings" hidden>
+  <fieldset>
+    <legend>Built packages on this server</legend>
+    <label class="radio"><input type="radio" name="ret" value="none"> Don't keep them (download right away; removed after one hour)</label>
+    <label class="radio"><input type="radio" name="ret" value="days"> Keep them for <input type="number" id="ret-days" min="1" max="3650" class="port"> days</label>
+    <label class="radio"><input type="radio" name="ret" value="forever"> Keep them until deleted</label>
+    <div class="btnrow"><button type="button" class="primary" id="ret-save">Save</button> <span class="ok" id="ret-saved"></span></div>
+    <div class="note">Saved profiles never hold passwords. Uploaded certificates and files that no profile uses are removed after 7 days.</div>
+  </fieldset>
+  <fieldset id="admins-box" hidden>
+    <legend>TDCPC Web admins</legend>
+    <div class="note">This server has no Authentik, so TDCPC Web has its own admin accounts. Every admin can use everything here.</div>
+    <table class="list" id="admins-table"><tbody></tbody></table>
+    <div class="btnrow">
+      <input type="text" id="ad-user" class="w160" placeholder="New admin's user name" autocomplete="off">
+      <input type="password" id="ad-pass" class="w160" placeholder="Password (10+ characters)" autocomplete="new-password">
+      <button type="button" id="ad-add">Add admin</button>
+    </div>
+    <div class="btnrow">
+      <input type="password" id="ad-curpass" class="w200" placeholder="Your current password" autocomplete="current-password">
+      <input type="password" id="ad-mypass" class="w200" placeholder="New password for you" autocomplete="new-password">
+      <button type="button" id="ad-mypass-save">Change my password</button>
+      <span class="ok" id="ad-msg"></span>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Backup and restore</legend>
+    <div class="note">TDCPC Web's own data: saved profiles and their files, settings, admin accounts, revocation records, download links and the audit log (and the built packages, if you tick it). It does not include the certificate files or user file on the TAK Server: back those up with TAK Server itself. A backup holds certificates and passwords, so it is encrypted with the password you give here (12 characters or more). Keep that password: without it the backup cannot be opened.</div>
+    <div class="btnrow">
+      <input type="password" id="bk-pass" class="w200" placeholder="Backup password" autocomplete="new-password">
+      <label class="check"><input type="checkbox" id="bk-pkgs"> Include built packages</label>
+      <button type="button" class="primary" id="bk-make">Download backup</button>
+      <span class="status" id="bk-msg"></span>
+    </div>
+    <div class="btnrow">
+      <button type="button" id="bk-restore">Restore a backup...</button>
+      <span class="muted">Replaces the data here; what was here is kept in a pre-restore folder on the server for 14 days.</span>
+    </div>
+    <input type="file" id="bk-file" accept=".tdcpc-backup" hidden>
+  </fieldset>
+  <fieldset>
+    <legend>This TAK Server</legend>
+    <table class="kv" id="tak-info"></table>
+    <div class="btnrow">
+      <button type="button" id="tak-restart">Restart TAK Server...</button>
+      <span class="status" id="tak-restart-msg"></span>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Activity log</legend>
+    <div class="note">Everything TDCPC Web changed or handed out: certificates made, renewed and revoked, groups changed, packages built, published and shared, download links made and used, restarts.</div>
+    <div class="btnrow">
+      <label>Search: <input type="search" id="log-q" class="w200"></label>
+      <button type="button" id="log-refresh">Refresh</button>
+      <a class="button" href="/api/audit.txt" download>Download log</a>
+      <span class="count" id="log-count"></span>
+    </div>
+    <div class="scrollbox short"><table class="list" id="log-table"><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody></tbody></table></div>
+  </fieldset>
+</section>
+</main>
+
+<!-- ======================= dialogs ======================= -->
+<div class="modal" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="dialog-head" id="modal-title"></div>
+    <div class="dialog-body" id="modal-body"></div>
+    <div class="dialog-foot" id="modal-foot"></div>
+  </div>
+</div>
+</body>
+</html>

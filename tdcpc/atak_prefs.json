@@ -1,0 +1,3538 @@
+[
+{
+"category": "Address Lookup",
+"title": "Address Provider",
+"key": "geocodeSupplier",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Address Lookup",
+"title": "Enable Address Lookup (Geocoder)",
+"key": "enableGeocoder",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Address Lookup",
+"title": "Test Address Provider",
+"key": "geocodeTestConnection",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Alerts",
+"title": "Alert SMS Numbers",
+"key": "sms_numbers",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Alerts",
+"title": "Audible alert",
+"key": "alert_audible",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Alerts",
+"title": "Individual Alert Notifications",
+"key": "individual_alert_notification",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Alerts",
+"title": "Notification",
+"key": "alert_notification",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Alerts",
+"title": "Vibration alert",
+"key": "alert_vibration",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "App Management",
+"title": "Auto Sync",
+"key": "repoStartupSync",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "App Management",
+"title": "Plugin Loading",
+"key": "atakPluginScanningOnStartup",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "App Management",
+"title": "Update Server",
+"key": "appMgmtEnableUpdateServer",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "App Management",
+"title": "Update Server URL",
+"key": "atakUpdateServerUrl",
+"kind": "text",
+"default": "",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Bloodhound",
+"title": "Display Bloodhound Text Widget",
+"key": "rab_bloodhound_display_textwidget",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Display Large Bloodhound Text Widget",
+"key": "rab_bloodhound_large_textwidget",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Flash Color",
+"key": "bloodhound_flash_color_pref",
+"kind": "list",
+"default": "black",
+"entries": [
+"Red",
+"Yellow",
+"Green",
+"Cyan",
+"Blue",
+"Magenta",
+"White",
+"Black"
+],
+"values": [
+"red",
+"yellow",
+"green",
+"cyan",
+"blue",
+"magenta",
+"white",
+"black"
+],
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Flash ETA Threshold",
+"key": "bloodhound_flash_eta",
+"kind": "text",
+"default": "360",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Flash When Closing In",
+"key": "rab_bloodhound_flash_colors",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Inner ETA Color",
+"key": "bloodhound_inner_color_pref",
+"kind": "list",
+"default": "red",
+"entries": [
+"Red",
+"Yellow",
+"Green",
+"Cyan",
+"Blue",
+"Magenta",
+"White",
+"Black"
+],
+"values": [
+"red",
+"yellow",
+"green",
+"cyan",
+"blue",
+"magenta",
+"white",
+"black"
+],
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Middle ETA Color",
+"key": "bloodhound_middle_color_pref",
+"kind": "list",
+"default": "yellow",
+"entries": [
+"Red",
+"Yellow",
+"Green",
+"Cyan",
+"Blue",
+"Magenta",
+"White",
+"Black"
+],
+"values": [
+"red",
+"yellow",
+"green",
+"cyan",
+"blue",
+"magenta",
+"white",
+"black"
+],
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Middle/Inner ETA Threshold",
+"key": "bloodhound_inner_eta",
+"kind": "text",
+"default": "60",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Outer ETA Color",
+"key": "bloodhound_outer_color_pref",
+"kind": "list",
+"default": "green",
+"entries": [
+"Red",
+"Yellow",
+"Green",
+"Cyan",
+"Blue",
+"Magenta",
+"White",
+"Black"
+],
+"values": [
+"red",
+"yellow",
+"green",
+"cyan",
+"blue",
+"magenta",
+"white",
+"black"
+],
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Outer/Middle ETA Threshold",
+"key": "bloodhound_outer_eta",
+"kind": "text",
+"default": "180",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Reroute distance",
+"key": "bloodhound_reroute_distance_pref",
+"kind": "text",
+"default": "20.0",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Reroute timer frequency",
+"key": "bloodhound_reroute_timer_pref",
+"kind": "text",
+"default": "3.0",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bloodhound",
+"title": "Toggle Auto Zoom",
+"key": "rab_bloodhound_zoom",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bluetooth",
+"title": "Bluetooth Reconnect Time",
+"key": "atakBluetoothReconnectSeconds",
+"kind": "text",
+"default": "180",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Bluetooth",
+"title": "Bluetooth Support",
+"key": "atakControlBluetooth",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Audible Chat notifications",
+"key": "audibleNotify",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Chat Address",
+"key": "chatAddress",
+"kind": "text",
+"default": "224.10.10.1",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Chat Port",
+"key": "chatPort",
+"kind": "text",
+"default": "17012",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Clear History",
+"key": "clearHistory",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Display Notification",
+"key": "enableToast",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Export Chat History",
+"key": "exportHistory",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Chat",
+"title": "Vibrate phone",
+"key": "vibratePhone",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Contact",
+"title": "Publish Phone Number",
+"key": "saHasPhoneNumber",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Contact",
+"title": "Publish Preferred Email",
+"key": "saEmailAddress",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Contact",
+"title": "Publish VoIP Number",
+"key": "saSipAddressAssignment",
+"kind": "list",
+"default": "No VoIP",
+"entries": [
+"No VoIP",
+"Manual Entry",
+"Use IP Address",
+"Use Callsign and IP Address"
+],
+"values": [
+"No VoIP",
+"Manual Entry",
+"Use IP Address",
+"Use Callsign and IP Address"
+],
+"canLock": true
+},
+{
+"category": "Contact",
+"title": "Publish XMPP Username",
+"key": "saXmppUsername",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Contact",
+"title": "Unit Reference Number",
+"key": "saURN",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Contact",
+"title": "VoIP Number",
+"key": "saSipAddress",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Control",
+"title": "Media Preferences",
+"key": "mediaPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Data Packages",
+"title": "Allow HTTP transfers",
+"key": "filesharingWebServerLegacyHttpEnabled",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Data Packages",
+"title": "Download attempts",
+"key": "fileshareDownloadAttempts",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Data Packages",
+"title": "Enable file sharing.",
+"key": "filesharingEnabled",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Data Packages",
+"title": "File Transfer Connection Timeout",
+"key": "filesharingConnectionTimeoutSecs",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Data Packages",
+"title": "File Transfer Failure Timeout",
+"key": "filesharingTransferTimeoutSecs",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Data Packages",
+"title": "File Transfer Max size",
+"key": "filesharingSizeThresholdNoGo",
+"kind": "text",
+"default": "20",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Data Packages",
+"title": "Secure Server port",
+"key": "filesharingSecureWebServerPort",
+"kind": "text",
+"default": "8443",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Data Packages",
+"title": "Server port",
+"key": "filesharingWebServerPort",
+"kind": "text",
+"default": "8080",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Data Packages",
+"title": "Use All Servers",
+"key": "filesharingAllServers",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Device",
+"title": "GPS Preferences",
+"key": "gpsSettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Device",
+"title": "My Display Type",
+"key": "locationUnitType",
+"kind": "list",
+"default": "a-f-G-U-C",
+"entries": [
+"Ground Troop",
+"Armored Vehicle",
+"Civilian Vehicle",
+"Generic Air Unit",
+"Generic Ground Unit",
+"Generic Sea Surface Unit"
+],
+"values": [
+"a-f-G-U-C",
+"a-f-G-E-V-A",
+"a-f-G-E-V-C",
+"a-f-A",
+"a-f-G-U",
+"a-f-S"
+],
+"canLock": true
+},
+{
+"category": "Device",
+"title": "Use Wave Relay Callsign",
+"key": "locationUseWRCallsign",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Action for Long pressing the Map",
+"key": "atakLongPressMap",
+"kind": "list",
+"default": "actionbar",
+"entries": [
+"Do Nothing",
+"Toggle the Toolbar",
+"Drop a Point"
+],
+"values": [
+"nothing",
+"actionbar",
+"dropicon"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Activate from Notifications panel",
+"key": "loc_notification",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Activate from widget above local device location widget.",
+"key": "loc_self_overlay_box",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Activate from widget on left side of map",
+"key": "loc_map_widget",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Adjust for Curved Display",
+"key": "atakAdjustCurvedDisplay",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Android Display Preferences",
+"key": "displaySettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Ask Before Quit",
+"key": "atakControlAskToQuit",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Change/Create Icon Main Custom Color",
+"key": "change_custom_gps_color",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Custom",
+"key": "custom_color_gps_icon_pref",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Default",
+"key": "default_gps_icon",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Default Label Size",
+"key": "label_text_size",
+"kind": "list",
+"default": "14",
+"entries": [
+"Normal",
+"Large",
+"X-Large"
+],
+"values": [
+"14",
+"16",
+"18"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Designate the Map Center",
+"key": "map_center_designator",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Disable Screen Saver / Screen Lock",
+"key": "atakScreenLock",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Disable SoftKey Illumination",
+"key": "atakDisableSoftkeyIllumination",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Display Notifications for other users",
+"key": "atakControlOtherUserNotification",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Double tap to zoom 2X",
+"key": "atakDoubleTapToZoom",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Enable DEX Friendly Controls",
+"key": "dexControls",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable enlarging the coordinate display",
+"key": "selfcoord_legacy_enlarge",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Enable Globe Display Mode",
+"key": "atakGlobeModeEnabled",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable Large Text Mode",
+"key": "largeTextMode",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable Large Tool Bar",
+"key": "largeActionBar",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable Map Scale Display",
+"key": "map_scale_visible",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable Map Scale Rounding",
+"key": "map_scale_rounding",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable Night Vision control inside ATAK",
+"key": "night_vision_widget",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Enable the Faux Navigation Bar",
+"key": "faux_nav_bar",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Enable Zoom Controls",
+"key": "map_zoom_visible",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Enabled on Start",
+"key": "toggle_offscreen_indicators",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Fade Notification Time",
+"key": "fade_notification",
+"kind": "list",
+"default": "90",
+"entries": [
+"30 seconds",
+"60 seconds",
+"90 seconds",
+"2 minutes",
+"5 minutes",
+"10 minutes",
+"1 hour",
+"Do Not Fade"
+],
+"values": [
+"30",
+"60",
+"90",
+"120",
+"300",
+"600",
+"3600",
+"-1"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Forced Application Brightness",
+"key": "atakForcedBrightness",
+"kind": "list",
+"default": "-1",
+"entries": [
+"None",
+"Lowest",
+"25 Percent",
+"50 Percent",
+"75 Percent",
+"Highest"
+],
+"values": [
+"-1",
+"0",
+"25",
+"50",
+"75",
+"100"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Grid Line Color",
+"key": "pref_grid_color",
+"kind": "list",
+"default": "#ffffff",
+"entries": [
+"White",
+"Magenta",
+"Green",
+"Yellow"
+],
+"values": [
+"#ffffff",
+"#ff00ff",
+"#00ff00",
+"#ffff00"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Grid Line Display Type",
+"key": "pref_grid_type",
+"kind": "list",
+"default": "MGRS",
+"entries": [
+"MGRS",
+"Decimal Degrees",
+"Degrees, Minutes, Seconds"
+],
+"values": [
+"MGRS",
+"Decimal Degrees",
+"Degrees, Minutes, Seconds"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Grid Line Preferences",
+"key": "gridLinesPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Icon and Text Size",
+"key": "relativeOverlaysScalingRadioList",
+"kind": "list",
+"default": "1.00",
+"entries": [
+"Normal",
+"1.25x",
+"1.5x",
+"1.75x",
+"2x"
+],
+"values": [
+"1.00",
+"1.25",
+"1.50",
+"1.75",
+"2.00"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Imagery Layer Outline Preferences",
+"key": "layerOutlinesPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Imagery Tab Name",
+"key": "imagery_tab_name",
+"kind": "list",
+"default": "Imagery",
+"entries": [
+"Imagery",
+"Maps"
+],
+"values": [
+"Imagery",
+"Maps"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Import Style Default Preferences",
+"key": "overlayStylePreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Map Overlay\\'s Dimming/Brightening",
+"key": "dim_map_with_brightness_key",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Marker Size",
+"key": "location_marker_scale_key",
+"kind": "list",
+"default": "-1",
+"entries": [
+"Default",
+"1x",
+"2x",
+"3x",
+"4x"
+],
+"values": [
+"-1",
+"48",
+"60",
+"72",
+"96"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "My Location Color / Size",
+"key": "my_location_icon_color",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Off-Screen Indicators Preferences",
+"key": "atakOffScrIndiOptions",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Overlay Manager Width/Height",
+"key": "overlay_manager_width_height",
+"kind": "list",
+"default": "33",
+"entries": [
+"50%",
+"33%",
+"25%"
+],
+"values": [
+"50",
+"33",
+"25"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Quit On Back Press",
+"key": "atakControlQuitOnBack",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Remove all marker types from map when they stale out",
+"key": "expireEverything",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Remove Unknown markers when they stale out",
+"key": "expireUnknowns",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Render Speed",
+"key": "frame_limit",
+"kind": "list",
+"default": "0",
+"entries": [
+"Full speed",
+"Battery Saver"
+],
+"values": [
+"0",
+"1"
+],
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Reverse Landscape Orientation",
+"key": "atakControlReverseOrientation",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Reverse the buttons on the Faux Navigation Bar",
+"key": "faux_nav_bar_reverse",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Self Coordinate Information",
+"key": "self_coord_info_display",
+"kind": "list",
+"default": "bottom_right",
+"entries": [
+"Bottom-Right Box",
+"Bottom Bar",
+"Do Not Display"
+],
+"values": [
+"bottom_right",
+"bottom_bar",
+"none"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Set Distance Threshold (KM)",
+"key": "offscreen_indicator_dist_threshold",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Set Timeout Threshold (seconds) or zero to disable",
+"key": "offscreen_indicator_timeout_threshold",
+"kind": "text",
+"default": "60",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Shorten Long Marker Labels",
+"key": "atakControlShortenLabels",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Show by Default",
+"key": "prefs_grid_default_show",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Show Marker Labels",
+"key": "atakControlShowLabels",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Stale item clean up time",
+"key": "expireStaleItemsTime",
+"kind": "list",
+"default": "5",
+"entries": [
+"Immediately",
+"1 minute",
+"5 minutes",
+"20 minutes",
+"1 hour",
+"6 hours",
+"1 day"
+],
+"values": [
+"0",
+"1",
+"5",
+"20",
+"60",
+"360",
+"1440"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Stale out remote users as they disconnect from TAK Server",
+"key": "staleRemoteDisconnects",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Tap Coordinate Action",
+"key": "self_coord_action",
+"kind": "list",
+"default": "panto",
+"entries": [
+"Do Nothing",
+"Change Coordinates",
+"Pan to Self"
+],
+"values": [
+"nothing",
+"cyclecoordinate",
+"panto"
+],
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Team Color",
+"key": "team_color_gps_icon",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Tool Bar Customization",
+"key": "my_actionbar_settings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Display",
+"title": "Toolbar Side",
+"key": "nav_orientation_right",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Display",
+"title": "Unit Display Format Preferences",
+"key": "unitPreferences",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Elevation",
+"title": "Elevation Server",
+"key": "prefs_dted_stream_server",
+"kind": "text",
+"default": "tak.gov",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Elevation",
+"title": "Show by Default",
+"key": "prefs_dted_visible",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Elevation",
+"title": "Stream Elevation Data",
+"key": "prefs_dted_stream",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Fires",
+"title": "Automatically Broadcast a Marker",
+"key": "hostileUpdateDelay",
+"kind": "list",
+"default": "60",
+"entries": [
+"0",
+"60",
+"90",
+"120"
+],
+"values": [
+"0",
+"60",
+"90",
+"120"
+],
+"canLock": true
+},
+{
+"category": "Fires",
+"title": "DP Update Period",
+"key": "spiUpdateDelay",
+"kind": "text",
+"default": "5",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Fires",
+"title": "DP/RedX FAH Width",
+"key": "spiFahSize",
+"kind": "text",
+"default": "30",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Fires",
+"title": "Expanded Danger Close Search",
+"key": "expandedDangerClose",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Fires",
+"title": "Legacy Toolbar Mode",
+"key": "legacyFiresToolbarMode",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Fires",
+"title": "Number of DPs",
+"key": "firesNumberOfSpis",
+"kind": "list",
+"default": "1",
+"entries": [
+"1",
+"2",
+"3"
+],
+"values": [
+"1",
+"2",
+"3"
+],
+"canLock": true
+},
+{
+"category": "Laser Range Finder",
+"title": "Non-Bluetooth Laser Range Finders Support",
+"key": "nonBluetoothLaserRangeFinder",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Legacy",
+"title": "Attempt to Disable Media Scanner",
+"key": "attempt_disable_media_scanner",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Legacy",
+"title": "Continuous Rendering",
+"key": "continuous_rendering",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Legacy",
+"title": "Developer Tools",
+"key": "developer_tools",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Legacy",
+"title": "Disable KeyGuard",
+"key": "disableLeyGuard",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Legacy",
+"title": "Forced Airplane Mode",
+"key": "atakForceAirplaneRadioList",
+"kind": "list",
+"default": "none",
+"entries": [
+"Do not Force",
+"Force General Radio Off",
+"Force General Radio and Wireless Off"
+],
+"values": [
+"none",
+"cell",
+"cell,wifi"
+],
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Advanced CoT Details Recorder",
+"key": "generate_detail_pool",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Advanced CoT Recorder",
+"key": "generate_full_pool",
+"kind": "bool",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Auto Upload App Logs",
+"key": "enableAutoUploadLogs",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Collect Metrics",
+"key": "collect_metrics",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Enable Logcat Errors only",
+"key": "loggingfile_error_only",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Enable Logcat File",
+"key": "loggingfile",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Live Metrics",
+"key": "realtime_metrics",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Log Network Traffic",
+"key": "lognettraffictofile",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Logging",
+"title": "Upload Debug Logs",
+"key": "loggingfile_upload_debug",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Map Layers",
+"title": "Enable Image Overlay Map Interaction",
+"key": "prefs_layer_grg_map_interaction",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Map Layers",
+"title": "Enable Volume Keys rotating map layers",
+"key": "volumemapswitcher",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Map Layers",
+"title": "Layer Outline Color",
+"key": "pref_layer_outline_color",
+"kind": "list",
+"default": "#00ff00",
+"entries": [
+"White",
+"Magenta",
+"Green",
+"Yellow"
+],
+"values": [
+"#ffffff",
+"#ff00ff",
+"#00ff00",
+"#ffff00"
+],
+"canLock": false
+},
+{
+"category": "Map Layers",
+"title": "Redeploy WMS Sources",
+"key": "redeploywms",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Map Layers",
+"title": "Show by Default",
+"key": "prefs_layer_outlines_default_show",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Map Layers",
+"title": "WMS Connect Timeout",
+"key": "wmsconnecttimeout",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Media",
+"title": "Camera Application",
+"key": "quickpic.camera_chooser",
+"kind": "list",
+"default": "System",
+"entries": [
+"System",
+"TakGeoCam"
+],
+"values": [
+"System",
+"TakGeoCam"
+],
+"canLock": false
+},
+{
+"category": "Media",
+"title": "Force Reset Layer Cache",
+"key": "mediaLayerCacheForceRescan",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Media",
+"title": "Prefer KLV Frame Center Elevation",
+"key": "prefs_use_klv_elevation",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Media",
+"title": "Secure Delete Timeout",
+"key": "secureDeleteTimeout",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Menus",
+"title": "9-line/5-line Control Preferences",
+"key": "nineLineControlPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "About",
+"key": "about",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Accounts",
+"key": "atakAccounts",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Address Lookup Preferences",
+"key": "geocoderPreferences",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Alert Preferences",
+"key": "alertPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Bloodhound Preferences",
+"key": "bloodhoundPreferences",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Bluetooth Preferences",
+"key": "bluetoothPref",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Chat Preferences",
+"key": "chatPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Clear Attachments",
+"key": "clearMedia",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Contact Preferences",
+"key": "alternateContactCategory",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Control Preferences",
+"key": "atakControlOptions",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Device Preferences",
+"key": "deviceSettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Digital Pointer Preferences",
+"key": "fire_prefs_category",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Display Preferences",
+"key": "generalDisplayPref",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Display the Self Coordinate Information",
+"key": "show_self_coordinate_overlay",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Display °M Unit in Doghouse",
+"key": "doghouseShowNorthReference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Elevation Overlays Preferences",
+"key": "dtedPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "FAH Distance (NM)",
+"key": "fahDistance",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Fires Toolbar Preferences",
+"key": "firesPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "GPS Preferences",
+"key": "networkGpsCategory",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Laser Basket Distance (NM)",
+"key": "laserBasketDistance",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Legacy Settings View",
+"key": "legacy_settings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Load Preference Category",
+"key": "loadPartialPrefs",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Load Preferences",
+"key": "loadPrefs",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Logging Preferences",
+"key": "settingsLogging",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Map Data Preferences",
+"key": "wmsPreferences",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Metric Report Preferences",
+"key": "metricsPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Mission Package Control Preferences",
+"key": "missionpackagePreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "My Callsign",
+"key": "myIdentity",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "My Preferences",
+"key": "mySettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Network GPS",
+"key": "networkCategory",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Network Preferences",
+"key": "settingsPref",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "NGA Memorandum for Record (PFI)",
+"key": "ngaCertification",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Prepare for Cloning / Clear Device unique information",
+"key": "prepareForClone",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Reporting Preferences",
+"key": "publishCategory",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Reporting Preferences",
+"key": "reportingSettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Request Delay",
+"key": "requestDelay",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Reset Tool Bar Colors To Default",
+"key": "default_actionbar_colors",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Route Preferences",
+"key": "routePreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Rover Control Preferences",
+"key": "isrvNetworkPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Save Preferences",
+"key": "savePrefs",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Support",
+"key": "documentation",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "TAK Device Configuration",
+"key": "resetDeviceConfig",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "TAK Package Mgmt",
+"key": "myPlugins",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "TAK Servers",
+"key": "myServers",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "TAK Support Information",
+"key": "atakSupport",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Tool Bar Background Color",
+"key": "selected_actionbar_background_color",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Tool Bar Icon Color",
+"key": "custom_actionbar_icon_color",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Tool Preferences",
+"key": "toolsPref",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Track History Preferences",
+"key": "atakTrackOptions",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Use Android Geocoder",
+"key": "builtInGeocoder",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Menus",
+"title": "Video Preferences",
+"key": "videoPreference",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "My Identity",
+"title": "My Callsign",
+"key": "locationCallsign",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "My Identity",
+"title": "My Role",
+"key": "atakRoleType",
+"kind": "list",
+"default": "Team Member",
+"entries": [
+"Team Member",
+"Team Lead",
+"HQ",
+"Sniper",
+"Medic",
+"Forward Observer",
+"RTO",
+"K9"
+],
+"values": [
+"Team Member",
+"Team Lead",
+"HQ",
+"Sniper",
+"Medic",
+"Forward Observer",
+"RTO",
+"K9"
+],
+"canLock": true
+},
+{
+"category": "My Identity",
+"title": "My Team",
+"key": "locationTeam",
+"kind": "list",
+"default": "Cyan",
+"entries": [
+"White",
+"Yellow",
+"Orange",
+"Magenta",
+"Red",
+"Maroon",
+"Purple",
+"Dark Blue",
+"Blue",
+"Cyan",
+"Teal",
+"Green",
+"Dark Green",
+"Brown"
+],
+"values": [
+"White",
+"Yellow",
+"Orange",
+"Magenta",
+"Red",
+"Maroon",
+"Purple",
+"Dark Blue",
+"Blue",
+"Cyan",
+"Teal",
+"Green",
+"Dark Green",
+"Brown"
+],
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Apply TAK Server profile updates",
+"key": "deviceProfileEnableOnConnect",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Auto Manage Mesh Network Self SA Mode",
+"key": "autoDisableMeshSAWhenStreaming",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Certificate Enrollment API port",
+"key": "apiCertEnrollmentPort",
+"kind": "text",
+"default": "8446",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Certificate Enrollment Key Length",
+"key": "apiCertEnrollmentKeyLength",
+"kind": "text",
+"default": "4096",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Configure AES-256 Mesh Encryption",
+"key": "configureNonStreamingEncryption",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Datalink Preferences",
+"key": "tadiljSettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Default SSL/TLS Client Certificate Password",
+"key": "clientPassword",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Default SSL/TLS Client Certificate Store",
+"key": "certificateLocation",
+"kind": "menu",
+"default": "(built-in)",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Default SSL/TLS Credentials",
+"key": "default_client_credentials",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Default SSL/TLS TrustStore Location",
+"key": "caLocation",
+"kind": "menu",
+"default": "(built-in)",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Default SSL/TLS TrustStore Password",
+"key": "caPassword",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Display Connection Widget",
+"key": "displayServerConnectionWidget",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Enable Client Certificate Export",
+"key": "certEnrollmentExport",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Enable Mesh Network Mode",
+"key": "enableNonStreamingConnections",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Legacy Wave Relay Redirect",
+"key": "waveRelayRedirect",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Manage Inputs",
+"key": "manageInputsLink",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Manage Outputs",
+"key": "manageOutputsLink",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Manage Server Connections",
+"key": "manageStreamingLink",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Monitor Server Connections",
+"key": "monitorServerConnections",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Multicast Network Rejoin interval",
+"key": "udpNoDataTimeout",
+"kind": "text",
+"default": "30",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Multicast Traffic Loopback",
+"key": "network_multicast_loopback",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Multicast TTL",
+"key": "multicastTTL",
+"kind": "text",
+"default": "64",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Network Connection Preferences",
+"key": "networkSettings",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Point-to-Point Link High Speed Capable",
+"key": "ppp0_highspeed_capable",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Secure Server API port",
+"key": "apiSecureServerPort",
+"kind": "text",
+"default": "8443",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "TCP Connection Timeout",
+"key": "tcpConnectTimeout",
+"kind": "text",
+"default": "20",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network",
+"title": "Unsecure Server API port",
+"key": "apiUnsecureServerPort",
+"kind": "text",
+"default": "8080",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network GPS",
+"title": "GPS Option",
+"key": "mockingOption",
+"kind": "list",
+"default": "WRGPS",
+"entries": [
+"Ignore Internal GPS / Use External or Network GPS Only",
+"Internal GPS Only",
+"External or Network GPS / Fallback Internal GPS"
+],
+"values": [
+"IgnoreInternalGPS",
+"LocalGPS",
+"WRGPS"
+],
+"canLock": true
+},
+{
+"category": "Network GPS",
+"title": "Network GPS Port",
+"key": "listenPort",
+"kind": "text",
+"default": "4349",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Network GPS",
+"title": "Use GPS Time",
+"key": "useGPSTime",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Constant Reporting Rate (Reliable)",
+"key": "constantReportingRateReliable",
+"kind": "text",
+"default": "15",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Constant Reporting Rate (Unreliable)",
+"key": "constantReportingRateUnreliable",
+"kind": "text",
+"default": "3",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Dynamic Reporting Rate Maximum (Reliable)",
+"key": "dynamicReportingRateMaxReliable",
+"kind": "text",
+"default": "2",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Dynamic Reporting Rate Maximum (Unreliable)",
+"key": "dynamicReportingRateMaxUnreliable",
+"kind": "text",
+"default": "2",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Dynamic Reporting Rate Minimum (Reliable)",
+"key": "dynamicReportingRateMinReliable",
+"kind": "text",
+"default": "20",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Dynamic Reporting Rate Minimum (Unreliable)",
+"key": "dynamicReportingRateMinUnreliable",
+"kind": "text",
+"default": "20",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Dynamic Reporting Rate Stationary (Reliable)",
+"key": "dynamicReportingRateStationaryReliable",
+"kind": "text",
+"default": "180",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Dynamic Reporting Rate Stationary (Unreliable)",
+"key": "dynamicReportingRateStationaryUnreliable",
+"kind": "text",
+"default": "30",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Hide my current position",
+"key": "dispatchLocationHidden",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Report Location before obtaining location fix",
+"key": "dispatchLocationCotExternalAtStart",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Reporting Strategy",
+"key": "locationReportingStrategy",
+"kind": "list",
+"default": "Dynamic",
+"entries": [
+"Dynamic (Send more often when moving)",
+"Constant (Send on a regular interval)"
+],
+"values": [
+"Dynamic",
+"Constant"
+],
+"canLock": true
+},
+{
+"category": "Reporting",
+"title": "Send Location Over Network",
+"key": "dispatchLocationCotExternal",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Billboard Render Distance",
+"key": "route_billboard_distance_m",
+"kind": "text",
+"default": "500",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Checkpoint Name Prefix",
+"key": "waypointPrefix",
+"kind": "text",
+"default": "CP",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Default for unspecified Route Colors",
+"key": "defaultRouteColor",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Driving Checkpoint Navigation Bubble Radius",
+"key": "waypointBubble.Driving",
+"kind": "text",
+"default": "20",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Driving Off Route Bubble Radius",
+"key": "waypointOffRouteBubble.Driving",
+"kind": "text",
+"default": "20",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Elevation Profile Center on Seeker",
+"key": "elevProfileCenterOnSeeker",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Elevation Profile Interpolate Altitudes",
+"key": "elevProfileInterpolateAlt",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Flying Checkpoint Navigation Bubble Radius",
+"key": "waypointBubble.Flying",
+"kind": "text",
+"default": "1000",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Flying Off Route Bubble Radius",
+"key": "waypointOffRouteBubble.Flying",
+"kind": "text",
+"default": "1000",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "GPX Import Checkpoints",
+"key": "gpxImportCheckpointsForNamedRoutePoints",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Ignore Elevation Data",
+"key": "kmlExportGroundClamp",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "KML Export Checkpoint Mode",
+"key": "kmlExportCheckpointMode",
+"kind": "list",
+"default": "Both",
+"entries": [
+"Points",
+"Line",
+"Both"
+],
+"values": [
+"Points",
+"Line",
+"Both"
+],
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Navigational Voice Cues",
+"key": "useRouteVoiceCues",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Show Attachment Billboards",
+"key": "route_billboard_enabled",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Swimming Checkpoint Navigation Bubble Radius",
+"key": "waypointBubble.Swimming",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Swimming Off Route Bubble Radius",
+"key": "waypointOffRouteBubble.Swimming",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Traditional Navigation Mode",
+"key": "route_track_up_locked_on",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Vibrate When Arriving at Checkpoint",
+"key": "route_vibrate_at_checkpoint",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Walking Checkpoint Navigation Bubble Radius",
+"key": "waypointBubble.Walking",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Walking Off Route Bubble Radius",
+"key": "waypointOffRouteBubble.Walking",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Watercraft Checkpoint Navigation Bubble Radius",
+"key": "waypointBubble.Watercraft",
+"kind": "text",
+"default": "100",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Routes",
+"title": "Watercraft Off Route Bubble Radius",
+"key": "waypointOffRouteBubble.Watercraft",
+"kind": "text",
+"default": "100",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "Default gateway",
+"key": "network_static_gateway",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "DHCP",
+"key": "network_dhcp",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "DNS 1",
+"key": "network_static_dns1",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "DNS 2",
+"key": "network_static_dns2",
+"kind": "text",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "Internal Network Configuration",
+"key": "network_config",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "IP address",
+"key": "network_static_ip_address",
+"kind": "text",
+"default": "192.168.80.200",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Rover",
+"title": "Subnet mask",
+"key": "network_static_subnet_mask",
+"kind": "text",
+"default": "255.255.255.0",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Security",
+"title": "Change Encryption Passphrase",
+"key": "encryptionPassphrase",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Security",
+"title": "Force Center while Moving",
+"key": "disableFloatToBottom",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Support",
+"title": "Addendum",
+"key": "atakFlavorAddendum",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Support",
+"title": "ATAK Dataset Instructions",
+"key": "atakDatasets",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Support",
+"title": "ATAK Release Change Log",
+"key": "atakChangeLog",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Support",
+"title": "ATAK User Manual",
+"key": "atakDocumentation",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Support",
+"title": "Reset Hints",
+"key": "resetHints",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "TADIL-J",
+"title": "Manage Persisted IDs",
+"key": "tadiljPersistedIds",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tools",
+"title": "Package Management",
+"key": "appsPref",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Auto Rotate Track Colors",
+"key": "toggle_rotate_track_colors",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Bread Crumb Distance Threshold",
+"key": "bread_dist_threshold",
+"kind": "text",
+"default": "2",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "CSV Export Header",
+"key": "track_csv_export_headers",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Default Color",
+"key": "track_history_default_color",
+"kind": "menu",
+"default": null,
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Default Crumb Size",
+"key": "track_crumb_size",
+"kind": "list",
+"default": "10",
+"entries": [
+"Normal",
+"Large",
+"Extra Large"
+],
+"values": [
+"10",
+"15",
+"20"
+],
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "KML Export Timestamps",
+"key": "track_kml_export_timestamps",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Log Tracks",
+"key": "toggle_log_tracks",
+"kind": "bool",
+"default": "true",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Persistent Self Track",
+"key": "track_infinite",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Render bread crumb line to ground in 3-D",
+"key": "track_line_to_surface",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Server track time gap (minutes)",
+"key": "bread_track_timegap_threshold",
+"kind": "text",
+"default": "10",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Set Max Number of Bread Crumbs",
+"key": "max_num_bread_tracks",
+"kind": "text",
+"default": "200",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Tracks",
+"title": "Track Prefix",
+"key": "track_prefix",
+"kind": "text",
+"default": "track_",
+"entries": null,
+"values": null,
+"canLock": true
+},
+{
+"category": "Units",
+"title": "Altitude Display",
+"key": "alt_display_pref",
+"kind": "list",
+"default": "MSL",
+"entries": [
+"Height Above Ellipsoid (HAE)",
+"Mean Sea Level (MSL)"
+],
+"values": [
+"HAE",
+"MSL"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Altitude Units",
+"key": "alt_unit_pref",
+"kind": "list",
+"default": "0",
+"entries": [
+"Feet (ft)",
+"Meters (m)"
+],
+"values": [
+"0",
+"1"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Bearing Units",
+"key": "rab_brg_units_pref",
+"kind": "list",
+"default": "0",
+"entries": [
+"Degrees",
+"Mils"
+],
+"values": [
+"0",
+"1"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Coordinate Display",
+"key": "coord_display_pref",
+"kind": "list",
+"default": "MGRS",
+"entries": [
+"MGRS",
+"Decimal Degrees",
+"Degrees, Minutes",
+"Degrees, Minutes, Seconds",
+"UTM"
+],
+"values": [
+"MGRS",
+"DD",
+"DM",
+"DMS",
+"UTM"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Default Range and Bearing Color",
+"key": "rab_color_pref",
+"kind": "list",
+"default": "red",
+"entries": [
+"Red",
+"Yellow",
+"Green",
+"Cyan",
+"Blue",
+"Magenta",
+"White",
+"Black"
+],
+"values": [
+"red",
+"yellow",
+"green",
+"cyan",
+"blue",
+"magenta",
+"white",
+"black"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Display AGL",
+"key": "alt_display_agl",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Display ETA on Range and Bearing Labels",
+"key": "rab_preference_show_eta",
+"kind": "bool",
+"default": "false",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Feet to Miles",
+"key": "rng_feet_display_pref",
+"kind": "text",
+"default": "5280",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Meters to Kilometers",
+"key": "rng_meters_display_pref",
+"kind": "text",
+"default": "2000",
+"entries": null,
+"values": null,
+"canLock": false
+},
+{
+"category": "Units",
+"title": "North Reference",
+"key": "rab_north_ref_pref",
+"kind": "list",
+"default": "1",
+"entries": [
+"True North",
+"Magnetic North",
+"Grid North"
+],
+"values": [
+"0",
+"1",
+"2"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Range and Bearing Line Distance Format",
+"key": "rab_dist_slant_range",
+"kind": "list",
+"default": "clamped",
+"entries": [
+"Slant Range",
+"Clamped"
+],
+"values": [
+"slantrange",
+"clamped"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Range Units",
+"key": "rab_rng_units_pref",
+"kind": "list",
+"default": "1",
+"entries": [
+"Feet/Miles",
+"Meters/Kilometers",
+"Nautical Miles"
+],
+"values": [
+"0",
+"1",
+"2"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Set Domain Preference",
+"key": "set_domain_pref",
+"kind": "list",
+"default": "Ground",
+"entries": [
+"Ground",
+"Aviation",
+"Maritime"
+],
+"values": [
+"Ground",
+"Aviation",
+"Maritime"
+],
+"canLock": false
+},
+{
+"category": "Units",
+"title": "Speed Units",
+"key": "speed_unit_pref",
+"kind": "list",
+"default": "0",
+"entries": [
+"Miles per Hour (mph)",
+"KM per Hour (kmph)",
+"KGS (kts)",
+"Meters Per Second (mps)"
+],
+"values": [
+"0",
+"1",
+"2",
+"3"
+],
+"canLock": false
+},
+{
+"category": "Video",
+"title": "Idle Stream",
+"key": "video_dropdown_hidden_disconnect",
+"kind": "menu",
+"default": "180",
+"entries": null,
+"values": null,
+"canLock": true
+}
+]
