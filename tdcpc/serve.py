@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Starts TDCPC Web in the container.
 
-Behind Caddy (no TDCPC_TLS): gunicorn on TDCPC_BIND (127.0.0.1), as before.
-Own HTTPS (TDCPC_TLS=1): gunicorn on a socket file inside the container, which nothing outside the
-container can reach, and the front door (frontdoor.py) on TDCPC_BIND in front of it, with a secret
-made fresh at every start. If either stops, the container stops and Docker starts it again.
+Gunicorn listens on a socket file inside the container, which nothing outside the container can
+reach, and the front door (frontdoor.py) in front of it on TDCPC_BIND: with its own HTTPS (TDCPC_TLS=1,
+with a secret made fresh at every start),
+or behind Caddy as plain HTTP on 127.0.0.1. If either stops, the container stops and Docker starts it again.
 """
 import os
 import secrets
@@ -25,10 +25,11 @@ def gunicorn_cmd(bind):
 
 def main():
     bind = os.environ.get('TDCPC_BIND', '127.0.0.1:8096')
-    if not os.environ.get('TDCPC_TLS'):
-        os.execvp(sys.executable, gunicorn_cmd(bind))
-    secret = secrets.token_hex(32)
-    env = dict(os.environ, TDCPC_PROXY_SECRET=secret, TDCPC_BEHIND_PROXY='1')
+    tls = bool(os.environ.get('TDCPC_TLS'))
+    secret, env = '', dict(os.environ)
+    if tls:
+        secret = secrets.token_hex(32)
+        env.update(TDCPC_PROXY_SECRET=secret, TDCPC_BEHIND_PROXY='1')
     try:
         os.unlink(SOCKET)
     except FileNotFoundError:
@@ -42,7 +43,7 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: (app.terminate(), os._exit(0)))
     from .frontdoor import run
     try:
-        run(bind, SOCKET, secret)
+        run(bind, SOCKET, secret, tls)
     finally:
         app.terminate()
 

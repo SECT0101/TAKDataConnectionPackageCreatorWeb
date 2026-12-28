@@ -243,7 +243,8 @@ def create_app():
         name = _str(b.get('user'), 64)
         ok, msg = admins.login(name, _str(b.get('password'), 1024), request.remote_addr)
         if not ok:
-            time.sleep(0.5)
+            if admins.wrong(msg):       # a locked-out try costs nothing: it doesn't keep a thread waiting
+                time.sleep(0.5)
             return jsonify({'errors': [msg]}), 401
         sid = secrets.token_urlsafe(32)
         with sessions_lock:

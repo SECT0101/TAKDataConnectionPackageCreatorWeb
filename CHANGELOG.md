@@ -2,6 +2,12 @@
 
 TDCPC Web versions. Newest first.
 
+## 2.0.3
+Update recommended for every server, and most of all for infra-TAK.
+
+- Security: behind Caddy, as on infra-TAK, someone who isn't signed in could block the page for everyone by sending very slow requests to the kiosk address. The notes for 2.0.2 said servers behind Caddy were not affected, and that was wrong. Every request now has to arrive in full, within a time limit, before the app sees it.
+- Security, own admin accounts: sign-in tries from someone who is locked out no longer slow the page down.
+
 ## 2.0.2 infra-TAK Marketplace edition
 An additional edition, with the same app: TDCPC Web in infra-TAK's Marketplace, with Deploy, Update and Remove in the infra-TAK console and Authentik as the only sign-in. Made for infra-TAK 10.5.1-alpha.
 
