@@ -97,6 +97,20 @@ It does not change infra-TAK or any other Caddy site. TAK Server's `UserAuthenti
 
 **Remove:** `sudo bash install-tdcpc-web-2.0.2.sh --uninstall` (keeps `/opt/tdcpc-web/data`), or add `--purge` to remove that too.
 
+## infra-TAK Marketplace edition
+
+This is a separate edition for infra-TAK 10.5.1-alpha. TDCPC Web gets a card in infra-TAK's Marketplace and a page in its console, with Deploy, Start, Restart, Stop, Update and Remove. The page is at `https://packages.<your domain>`, and Authentik is the only sign-in.
+
+1. Download `TDCPC-Web-2.0.2-infra-TAK.zip` from the latest release and copy it to the infra-TAK server.
+2. Unzip it and run the installer. It checks the server, shows what it will do and asks once:
+   ```
+   unzip -o TDCPC-Web-2.0.2-infra-TAK.zip
+   sudo bash install-tdcpc-web-infratak-2.0.2.sh
+   ```
+3. In infra-TAK, open **Marketplace**, then **Data Connection Package Creator**, and press **Deploy**.
+
+If TDCPC Web is already on the server from the installer above, this one copies its data over and puts the old install aside, with nothing deleted. An infra-TAK update takes the Marketplace card out again, so run the installer again after one. More is in [deploy/infra-tak](deploy/infra-tak/README.md).
+
 ## Package layout
 
 The packages follow the same layout as the connection packages TAK Server makes:
@@ -127,7 +141,10 @@ A data package stores the certificate passwords in plain text, as all TAK connec
 ```
 installer/
 ├── install-head.sh    # the installer (Docker, Caddy, Authentik, TAK Server restart helper)
-└── build.sh           # packs the app into dist/install-tdcpc-web-<version>.sh
+├── build.sh           # packs the app into dist/install-tdcpc-web-<version>.sh
+├── install-infratak-head.sh, infratak_hooks.py   # the infra-TAK Marketplace edition's installer
+└── build-infratak.sh  # packs that one
+deploy/infra-tak/      # the infra-TAK Marketplace edition: module, page and logo
 tdcpc/                 # the app (Python, Flask)
 ├── web.py             # pages and API
 ├── model.py           # package building and opening (same packages as the desktop app)
@@ -141,6 +158,7 @@ tdcpc/                 # the app (Python, Flask)
 Dockerfile, docker-compose.yml, requirements.txt
 docs/
 ├── README.TXT         # the user guide (also in the release zip)
+├── README-infra-TAK.TXT    # the same for the infra-TAK Marketplace edition
 ├── licenses/          # DejaVu font license
 ├── screenshots/       # demo-data screenshots
 ├── logo.png           # the TDCPC Web Edition shield
@@ -157,7 +175,7 @@ The app is Python (Flask) in a Docker image. To build the installer with the app
 bash installer/build.sh
 ```
 
-This writes `dist/install-tdcpc-web-<version>.sh`. To run the app locally without Docker for development:
+This writes `dist/install-tdcpc-web-<version>.sh`. `bash installer/build-infratak.sh` does the same for the infra-TAK Marketplace edition. To run the app locally without Docker for development:
 
 ```
 pip install -r requirements.txt

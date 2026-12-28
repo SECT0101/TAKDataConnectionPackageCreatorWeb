@@ -2,6 +2,9 @@
 
 TDCPC Web versions. Newest first.
 
+## 2.0.2 infra-TAK Marketplace edition
+An additional edition, with the same app: TDCPC Web in infra-TAK's Marketplace, with Deploy, Update and Remove in the infra-TAK console and Authentik as the only sign-in. Made for infra-TAK 10.5.1-alpha.
+
 ## 2.0.2
 Update recommended where TDCPC Web has its own HTTPS port. Behind Caddy, as on infra-TAK, nothing changes.
 
