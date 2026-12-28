@@ -9,10 +9,11 @@ has arrived:
   * TLS 1.2+, HTTP/1.1, one request per connection
   * the request line and headers must arrive within HEAD_TIMEOUT seconds (16 KB at most)
   * a body of up to BUFFER_BODY bytes is read in full (within BODY_TIMEOUT) before the app sees it;
-    a larger one (an admin's upload) is passed on as it comes, and dropped if it stalls IDLE_TIMEOUT
+    a larger one (an admin's upload) is taken only from someone who is signed in (the app is asked first),
+    passed on as it comes, and dropped if it stalls IDLE_TIMEOUT
   * at most MAX_CONNECTIONS connections, MAX_PER_CLIENT from one address (IPv6: one /64)
-  * requests that could be read two ways (both Content-Length and Transfer-Encoding, two lengths,
-    folded headers) are refused, and the sign-in, proxy and forwarding headers a client sends are
+  * requests that could be read two ways (two lengths, folded headers) and
+    bodies that don't say their length are refused, and the sign-in, proxy and forwarding headers a client sends are
     removed; the app gets the real client address and the front door's secret
 """
 import asyncio
@@ -40,8 +41,8 @@ _REQLINE = re.compile(rb'^([A-Z]{3,10}) (\S{1,8000}) HTTP/1\.[01]$')
 def _reply(code, text):
     body = text.encode()
     return (b'HTTP/1.1 %d %s\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: %d\r\n'
-            b'Connection: close\r\n\r\n' % (code, {400: b'Bad Request', 408: b'Request Timeout',
-                                                    413: b'Payload Too Large', 503: b'Service Unavailable'}[code],
+            b'Connection: close\r\n\r\n' % (code, {400: b'Bad Request', 408: b'Request Timeout', 401: b'Unauthorized',
+                                                    411: b'Length Required', 503: b'Service Unavailable'}[code],
                                             len(body))) + body
 
 
@@ -97,7 +98,8 @@ class FrontDoor:
         m = _REQLINE.match(lines[0])
         if not m:
             return await self._close(writer, _reply(400, 'Bad request.'))
-        headers, length, chunked, host = [], None, False, b''
+        headers, length, host, cookie = [], None, b'', b''
+        expect = False
         for ln in lines[1:]:
             if not ln or ln[:1] in (b' ', b'\t') or b':' not in ln:
                 return await self._close(writer, _reply(400, 'Bad request.'))
@@ -110,21 +112,23 @@ class FrontDoor:
                     return await self._close(writer, _reply(400, 'Bad request.'))
                 length = int(value)
             elif lname == 'transfer-encoding':
-                if value.lower() != b'chunked' or chunked:
-                    return await self._close(writer, _reply(400, 'Bad request.'))
-                chunked = True
+                return await self._close(writer, _reply(411, 'The request has to say how long it is.'))
             elif lname == 'expect':
-                if value.lower() == b'100-continue':
-                    writer.write(b'HTTP/1.1 100 Continue\r\n\r\n')
-            if lname == 'host':
+                expect = value.lower() == b'100-continue'
+            elif lname == 'host':
                 host = value
+            elif lname == 'cookie':
+                cookie = value
             if lname in _DROP or lname.startswith('x-authentik-'):
                 continue
             headers.append(name + b': ' + value)
-        if length is not None and chunked:
-            return await self._close(writer, _reply(400, 'Bad request.'))
+        large = (length or 0) > BUFFER_BODY
+        if large and not await self._signed_in(cookie):
+            return await self._close(writer, _reply(401, 'Sign in first.'))
+        if expect:
+            writer.write(b'HTTP/1.1 100 Continue\r\n\r\n')
         body = b''
-        if length is not None and length <= BUFFER_BODY:
+        if length is not None and not large:
             try:
                 body = await asyncio.wait_for(reader.readexactly(length), BODY_TIMEOUT)
             except asyncio.TimeoutError:
@@ -143,8 +147,8 @@ class FrontDoor:
             bw.write(lines[0] + b'\r\n' + b'\r\n'.join(headers) + b'\r\n\r\n' + body)
             await bw.drain()
             up = None
-            if length is None and chunked or (length or 0) > BUFFER_BODY:
-                up = asyncio.ensure_future(self._pipe(reader, bw, length if not chunked else None))
+            if large:
+                up = asyncio.ensure_future(self._upload(reader, bw, length))
             await self._pipe(br, writer, None)
             if up:
                 up.cancel()
@@ -154,9 +158,35 @@ class FrontDoor:
             except Exception:
                 pass
 
+    async def _signed_in(self, cookie):
+        """Whether the app knows this browser's session."""
+        if not cookie:
+            return False
+        bw = None
+        try:
+            br, bw = await asyncio.wait_for(asyncio.open_unix_connection(self.backend), 10)
+            bw.write(b'GET /api/admins HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\nCookie: ' + cookie
+                     + b'\r\nX-TDCPC-Proxy: ' + self.secret + b'\r\n\r\n')
+            return b' 200 ' in await asyncio.wait_for(br.readline(), 30)
+        except Exception:
+            return False
+        finally:
+            if bw:
+                bw.close()
+
+    async def _upload(self, reader, bw, length):
+        """Passes a large body on. When it ends early or stalls, the app's connection is closed, so the app doesn't
+        wait for the rest."""
+        try:
+            if await self._pipe(reader, bw, length):
+                bw.transport.abort()
+        except Exception:
+            bw.transport.abort()
+
     @staticmethod
     async def _pipe(src, dst, limit):
-        """Copies src to dst until it ends (or `limit` bytes), giving up after IDLE_TIMEOUT of silence."""
+        """Copies src to dst until it ends (or `limit` bytes), giving up after IDLE_TIMEOUT of silence.
+        Returns how much of `limit` never came."""
         left = limit
         while left is None or left > 0:
             data = await asyncio.wait_for(src.read(65536 if left is None else min(65536, left)), IDLE_TIMEOUT)
@@ -166,6 +196,7 @@ class FrontDoor:
             await asyncio.wait_for(dst.drain(), IDLE_TIMEOUT)
             if left is not None:
                 left -= len(data)
+        return left
 
 
 async def serve(host, port, backend_socket, secret, certfile, keyfile):

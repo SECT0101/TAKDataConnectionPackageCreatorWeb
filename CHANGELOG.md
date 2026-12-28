@@ -2,6 +2,11 @@
 
 TDCPC Web versions. Newest first.
 
+## 2.0.2
+Update recommended where TDCPC Web has its own HTTPS port. Behind Caddy, as on infra-TAK, nothing changes.
+
+- Security, own HTTPS port: a few very slow uploads from someone not signed in could block the page for everyone. Large uploads are now taken only from admins who are signed in, and one that stops halfway no longer keeps the app waiting.
+
 ## 2.0.1
 First release: the Web Edition of TAK Data Connection Package Creator, for infra-TAK and plain TAK Servers. (2.0.0 was a test build that was never published.)
 
