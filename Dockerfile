@@ -5,7 +5,7 @@ FROM ${BASE}
 
 LABEL org.opencontainers.image.title="TDCPC Web" \
       org.opencontainers.image.description="TAK Data Connection Package Creator for the web" \
-      org.opencontainers.image.version="2.0.3" \
+      org.opencontainers.image.version="2.0.4" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
@@ -13,7 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 COPY requirements.txt .
-RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
+RUN python -m pip install --no-cache-dir --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements.txt
 COPY tdcpc ./tdcpc
 COPY LICENSE ./
 

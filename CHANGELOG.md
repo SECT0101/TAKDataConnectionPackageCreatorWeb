@@ -2,6 +2,13 @@
 
 TDCPC Web versions. Newest first.
 
+## 2.0.4
+The app works as before. For the infra-TAK Marketplace edition, run the new installer once.
+
+- infra-TAK Marketplace edition: an infra-TAK update no longer takes TDCPC Web out of the Marketplace. A small script puts it back before infra-TAK's console starts. If the new infra-TAK is too different, infra-TAK runs without it instead of failing.
+- infra-TAK Marketplace edition: the installer works on any infra-TAK version it fits, not only 10.5.1-alpha. It checks first, and changes nothing if it doesn't fit.
+- Security: the Python packages are now checked against their known hashes when the container is built.
+
 ## 2.0.3
 Update recommended for every server, and most of all for infra-TAK.
 
