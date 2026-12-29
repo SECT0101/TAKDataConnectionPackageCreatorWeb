@@ -1,4 +1,4 @@
-Data Connection Package Creator (TDCPC Web) 2.0.4
+Data Connection Package Creator (TDCPC Web) 2.0.5
 infra-TAK Marketplace edition
 =================================================
 
@@ -15,11 +15,11 @@ NEEDS
     the server
 
 INSTALL
-1. Copy TDCPC-Web-2.0.4-infra-TAK.zip to the infra-TAK server and unzip it:
-     unzip -o TDCPC-Web-2.0.4-infra-TAK.zip
+1. Copy TDCPC-Web-2.0.5-infra-TAK.zip to the infra-TAK server and unzip it:
+     unzip -o TDCPC-Web-2.0.5-infra-TAK.zip
 2. Run the installer. It checks the server, shows what it will do and asks
    once:
-     sudo bash install-tdcpc-web-infratak-2.0.4.sh
+     sudo bash install-tdcpc-web-infratak-2.0.5.sh
 3. In infra-TAK, open Marketplace, then Data Connection Package Creator,
    and press Deploy. The build takes a few minutes.
 4. Open the page. "Add this TAK Server" on the Servers tab fills in the
@@ -37,7 +37,7 @@ different, infra-TAK runs without it: run the installer from a newer release.
 
 REMOVE
 Press Remove on its page in infra-TAK, then:
-  sudo bash install-tdcpc-web-infratak-2.0.4.sh --uninstall
+  sudo bash install-tdcpc-web-infratak-2.0.5.sh --uninstall
 Its data stays on the server.
 
 LEGAL
