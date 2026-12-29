@@ -26,7 +26,7 @@ import time
 
 NAME, KEY, LOGO = 'Data Connection Package Creator', 'tdcpc', 'tdcpc-web-logo.png'
 REPO_LINE = "GH_REPO = 'SECT0101/TAKDataConnectionPackageCreatorWeb'"          # in our own modules/tdcpc.py
-VERSION = '2'                     # of this file: a new one gets a fresh try on the same infra-TAK
+VERSION = '3'                     # of this file: a new one gets a fresh try on the same infra-TAK
 BEGIN, END = f'# >>> {NAME} (Marketplace module)', f'# <<< {NAME}'
 
 # (the function the line is in, or None for the file's own level; the line the block goes in front of; the block)
@@ -172,16 +172,22 @@ def _ensure_authentik_tdcpc_app(fqdn, ak_token, plog=None, settings=None):
             provider_pk = api('providers/proxy/', {**body, 'access_token_validity': _PROXY_SESSION_VALIDITY}, 'POST')['pk']
             log("  ✓ Proxy provider created")
         try:
-            api('core/applications/', {'name': 'TDCPC Web', 'slug': 'tdcpc-web', 'provider': provider_pk,
-                                       'open_in_new_tab': True}, 'POST')
+            app_pk = api('core/applications/', {'name': 'TDCPC Web', 'slug': 'tdcpc-web', 'provider': provider_pk,
+                                                'open_in_new_tab': True}, 'POST')['pk']
             log("  ✓ Application 'TDCPC Web' created")
         except Exception as e:
             if getattr(e, 'code', None) != 400:
                 raise
-            api('core/applications/tdcpc-web/', {'provider': provider_pk}, 'PATCH')
+            app_pk = api('core/applications/tdcpc-web/', {'provider': provider_pk}, 'PATCH')['pk']
             log("  ✓ Application 'TDCPC Web' updated")
-        _outpost_add_providers_safe(_ak_url, _ak_headers, [provider_pk], plog=log)
+        # An application with no policy is open to every Authentik user, TAK users included. So the admins-only
+        # policy goes on first, and the site is only given to the outpost once it is seen to be there.
         _ensure_app_access_policies(_ak_url, _ak_headers, plog=log)
+        if not any(b.get('enabled') and (b.get('policy_obj') or {}).get('name') == 'Allow authentik Admins'
+                   for b in api(f'policies/bindings/?target={app_pk}&page_size=100')['results']):
+            log("  ✗ TDCPC Web could not be restricted to authentik Admins, so its sign-in was not turned on")
+            return False
+        _outpost_add_providers_safe(_ak_url, _ak_headers, [provider_pk], plog=log)
         return True
     except Exception as e:
         log(f"  ⚠ Authentik setup error: {str(e)[:200]}")

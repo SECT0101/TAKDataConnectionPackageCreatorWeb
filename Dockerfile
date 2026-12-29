@@ -5,7 +5,7 @@ FROM ${BASE}
 
 LABEL org.opencontainers.image.title="TDCPC Web" \
       org.opencontainers.image.description="TAK Data Connection Package Creator for the web" \
-      org.opencontainers.image.version="2.0.4" \
+      org.opencontainers.image.version="2.0.5" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \

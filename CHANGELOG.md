@@ -2,6 +2,11 @@
 
 TDCPC Web versions. Newest first.
 
+## 2.0.5
+The app works as before, and only the infra-TAK Marketplace edition changes. Run its new installer once: the Update button doesn't bring this fix.
+
+- Security, infra-TAK Marketplace edition: if infra-TAK couldn't limit TDCPC Web to Authentik admins while it was being deployed, Deploy still finished, and any Authentik user could have opened the page until the console next started. Deploy now stops instead.
+
 ## 2.0.4
 The app works as before. For the infra-TAK Marketplace edition, run the new installer once.
 

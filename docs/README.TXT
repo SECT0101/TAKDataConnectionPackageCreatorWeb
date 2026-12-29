@@ -1,4 +1,4 @@
-TDCPC Web - TAK Data Connection Package Creator Web 2.0.4
+TDCPC Web - TAK Data Connection Package Creator Web 2.0.5
 =========================================================
 
 Builds TAK data packages, makes TAK user certificates and onboards people
@@ -17,10 +17,10 @@ NEEDS
     admin accounts
 
 INSTALL
-1. Copy TDCPC-Web-2.0.4.zip to the TAK Server and unzip it:
-     unzip -o TDCPC-Web-2.0.4.zip
+1. Copy TDCPC-Web-2.0.5.zip to the TAK Server and unzip it:
+     unzip -o TDCPC-Web-2.0.5.zip
 2. Run the installer and press Enter to accept the suggestions:
-     sudo bash install-tdcpc-web-2.0.4.sh
+     sudo bash install-tdcpc-web-2.0.5.sh
 3. On infra-TAK the page is https://packages.<your domain> behind Authentik.
    On a plain TAK Server the installer creates the first admin account and
    prints the HTTPS address (https://<server name or IP>:8097).
@@ -37,7 +37,7 @@ Run the new installer the same way. Settings, admins, profiles, packages and
 links are kept.
 
 REMOVE
-  sudo bash install-tdcpc-web-2.0.4.sh --uninstall
+  sudo bash install-tdcpc-web-2.0.5.sh --uninstall
   (keeps /opt/tdcpc-web/data; add --purge to remove that too)
 
 ONBOARDING IN AN EMERGENCY

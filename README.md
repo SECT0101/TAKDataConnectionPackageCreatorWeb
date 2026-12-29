@@ -6,7 +6,7 @@
 
 **Builds TAK data packages in your browser, on your own TAK Server.** It puts server connections with their certificates, ATAK settings, maps and files into one `.zip` that ATAK, WinTAK and iTAK can import. It runs next to TAK Server, on an [infra-TAK](https://github.com/takwerx/infra-TAK) box (signing people in through Authentik) or on a plain TAK Server (with its own admin accounts). It fills in the server's own address and certificates, sets a certificate's TAK Server groups and role, and can publish finished packages to TAK Server so users download them straight into ATAK.
 
-> Current version: 2.0.4
+> Current version: 2.0.5
 
 **Prefer a program on your own PC?** [TAK Data Connection Package Creator](https://github.com/SECT0101/TAKDataConnectionPackageCreator) is the desktop app for Windows and Linux. This Web Edition builds the same packages, and adds TAK users, certificates and fast onboarding.
 
@@ -55,11 +55,11 @@ All screenshots use demo data.
 
 ## Quick start
 
-1. Download `TDCPC-Web-2.0.4.zip` from the latest release (the installer and `README.TXT`) and copy it to the TAK Server.
+1. Download `TDCPC-Web-2.0.5.zip` from the latest release (the installer and `README.TXT`) and copy it to the TAK Server.
 2. Unzip it and run the installer:
    ```
-   unzip -o TDCPC-Web-2.0.4.zip
-   sudo bash install-tdcpc-web-2.0.4.sh
+   unzip -o TDCPC-Web-2.0.5.zip
+   sudo bash install-tdcpc-web-2.0.5.sh
    ```
 3. Press Enter to accept the suggestions. On infra-TAK the page is `https://packages.<your domain>` behind Authentik; on a plain TAK Server the installer creates the first admin account and prints the HTTPS address.
 4. Open the page. **Add this TAK Server** on the Servers tab fills in the address and certificates; the **Onboard** tab makes a person's certificate, package and QR code in one step.
@@ -95,17 +95,17 @@ It does not change infra-TAK or any other Caddy site. TAK Server's `UserAuthenti
 
 **Update:** run a newer installer; settings, admins, profiles and packages are kept.
 
-**Remove:** `sudo bash install-tdcpc-web-2.0.4.sh --uninstall` (keeps `/opt/tdcpc-web/data`), or add `--purge` to remove that too.
+**Remove:** `sudo bash install-tdcpc-web-2.0.5.sh --uninstall` (keeps `/opt/tdcpc-web/data`), or add `--purge` to remove that too.
 
 ## infra-TAK Marketplace edition
 
 This is a separate edition for infra-TAK, tried on 10.5.1-alpha and 10.5.2-alpha. TDCPC Web gets a card in infra-TAK's Marketplace and a page in its console, with Deploy, Start, Restart, Stop, Update and Remove. The page is at `https://packages.<your domain>`, and Authentik is the only sign-in.
 
-1. Download `TDCPC-Web-2.0.4-infra-TAK.zip` from the latest release and copy it to the infra-TAK server.
+1. Download `TDCPC-Web-2.0.5-infra-TAK.zip` from the latest release and copy it to the infra-TAK server.
 2. Unzip it and run the installer. It checks the server, shows what it will do and asks once:
    ```
-   unzip -o TDCPC-Web-2.0.4-infra-TAK.zip
-   sudo bash install-tdcpc-web-infratak-2.0.4.sh
+   unzip -o TDCPC-Web-2.0.5-infra-TAK.zip
+   sudo bash install-tdcpc-web-infratak-2.0.5.sh
    ```
 3. In infra-TAK, open **Marketplace**, then **Data Connection Package Creator**, and press **Deploy**.
 
