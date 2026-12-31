@@ -6,7 +6,7 @@
 
 **Builds TAK data packages in your browser, on your own TAK Server.** It puts server connections with their certificates, ATAK settings, maps and files into one `.zip` that ATAK, WinTAK and iTAK can import. It runs next to TAK Server, on an [infra-TAK](https://github.com/takwerx/infra-TAK) box (signing people in through Authentik) or on a plain TAK Server (with its own admin accounts). It fills in the server's own address and certificates, sets a certificate's TAK Server groups and role, and can publish finished packages to TAK Server so users download them straight into ATAK.
 
-> Current version: 2.0.5
+> Current version: 2.0.6
 
 **Prefer a program on your own PC?** [TAK Data Connection Package Creator](https://github.com/SECT0101/TAKDataConnectionPackageCreator) is the desktop app for Windows and Linux. This Web Edition builds the same packages, and adds TAK users, certificates and fast onboarding.
 
@@ -55,11 +55,11 @@ All screenshots use demo data.
 
 ## Quick start
 
-1. Download `TDCPC-Web-2.0.5.zip` from the latest release (the installer and `README.TXT`) and copy it to the TAK Server.
+1. Download `TDCPC-Web-2.0.6.zip` from the latest release (the installer and `README.TXT`) and copy it to the TAK Server.
 2. Unzip it and run the installer:
    ```
-   unzip -o TDCPC-Web-2.0.5.zip
-   sudo bash install-tdcpc-web-2.0.5.sh
+   unzip -o TDCPC-Web-2.0.6.zip
+   sudo bash install-tdcpc-web-2.0.6.sh
    ```
 3. Press Enter to accept the suggestions. On infra-TAK the page is `https://packages.<your domain>` behind Authentik; on a plain TAK Server the installer creates the first admin account and prints the HTTPS address.
 4. Open the page. **Add this TAK Server** on the Servers tab fills in the address and certificates; the **Onboard** tab makes a person's certificate, package and QR code in one step.
@@ -89,23 +89,24 @@ The installer changes only these things:
 | A small helper that restarts TAK Server when you press *Apply revocations* or *Restart TAK Server* | `/usr/local/lib/tdcpc-web/tak-restart.sh`, systemd `tdcpc-web-tak-restart.path` |
 | The web address (only with Caddy) | `/etc/caddy/snippets.d/60-tdcpc-web.caddy` |
 | An Authentik application "TDCPC Web", open to *authentik Admins* only (only with Authentik) | Authentik |
+| A limited Authentik account and role, `tdcpc-web-service` (only with Authentik) | Authentik |
 | TDCPC Web's port in the firewall (only without Caddy, and only if you say yes) | ufw or firewalld |
 
 It does not change infra-TAK or any other Caddy site. TAK Server's `UserAuthenticationFile.xml` is changed only when you save a certificate's groups or role, and `CoreConfig.xml` only the first time you apply revocations (one `<crl>` line; the helper backs the file up, checks the list first and puts the file back if TAK Server does not come back).
 
 **Update:** run a newer installer; settings, admins, profiles and packages are kept.
 
-**Remove:** `sudo bash install-tdcpc-web-2.0.5.sh --uninstall` (keeps `/opt/tdcpc-web/data`), or add `--purge` to remove that too.
+**Remove:** `sudo bash install-tdcpc-web-2.0.6.sh --uninstall` (keeps `/opt/tdcpc-web/data`), or add `--purge` to remove that too.
 
 ## infra-TAK Marketplace edition
 
 This is a separate edition for infra-TAK, tried on 10.5.1-alpha and 10.5.2-alpha. TDCPC Web gets a card in infra-TAK's Marketplace and a page in its console, with Deploy, Start, Restart, Stop, Update and Remove. The page is at `https://packages.<your domain>`, and Authentik is the only sign-in.
 
-1. Download `TDCPC-Web-2.0.5-infra-TAK.zip` from the latest release and copy it to the infra-TAK server.
+1. Download `TDCPC-Web-2.0.6-infra-TAK.zip` from the latest release and copy it to the infra-TAK server.
 2. Unzip it and run the installer. It checks the server, shows what it will do and asks once:
    ```
-   unzip -o TDCPC-Web-2.0.5-infra-TAK.zip
-   sudo bash install-tdcpc-web-infratak-2.0.5.sh
+   unzip -o TDCPC-Web-2.0.6-infra-TAK.zip
+   sudo bash install-tdcpc-web-infratak-2.0.6.sh
    ```
 3. In infra-TAK, open **Marketplace**, then **Data Connection Package Creator**, and press **Deploy**.
 
@@ -127,12 +128,12 @@ A data package stores the certificate passwords in plain text, as all TAK connec
 
 ## Security notes
 
-- **Sign-in:** with Authentik, Authentik signs people in before they reach the app, and only *authentik Admins* get through. Caddy removes any sign-in headers a browser sends.
+- **Sign-in:** with Authentik, Authentik signs people in before they reach the app, and only *authentik Admins* get through. The app also asks Authentik itself, so it stays closed to everyone else even if that rule is changed. If Authentik doesn't answer, only admins it confirmed in the last 15 minutes stay in. Caddy removes any sign-in headers a browser sends.
 - **No way around Caddy:** the app listens only on `127.0.0.1` and answers only requests carrying a random secret that Caddy adds. Other programs and containers on the server cannot reach it with a made-up user.
 - **Front door:** a small front door in the container takes every connection, with time limits and connection limits per address, so slow requests can't block the page. The app itself listens only inside the container. Without Caddy, the front door also does the HTTPS (TLS 1.2 or newer).
 - **Own admin accounts (no Authentik):** passwords are stored as scrypt hashes. A sign-in lasts 12 hours, and signing out, changing the password or removing the admin ends it at once. Five wrong passwords for one name lock that name for 15 minutes from that address; 20 wrong passwords lock the address.
 - **Least access:** the container is read-only and runs without root whenever TAK Server's certificate owner can do all it needs. Outside its own data folder it writes only to TAK Server's certificate folder and, where groups live there, `UserAuthenticationFile.xml`. It reads the CA key (`ca-do-not-share.key`) only to sign new certificates.
-- **Secrets:** `/opt/tdcpc-web/tdcpc-web.env` (mode 600) holds the TAK certificate password and, on infra-TAK, the Authentik API token. Publishing uses TAK Server's `admin.p12` on `127.0.0.1:8443`.
+- **Secrets:** `/opt/tdcpc-web/tdcpc-web.env` (mode 600) holds the TAK certificate password and, on infra-TAK, the token of the app's own Authentik account. That account (`tdcpc-web-service`) can only look up and add users and groups and change who is in which group; the app never gets Authentik's admin token. Use Authentik 2026.5.9 or newer: older versions don't stop such an account from adding people to an admin group. The secret codes of download links are kept out of the logs. Publishing uses TAK Server's `admin.p12` on `127.0.0.1:8443`.
 - **Protected accounts:** the accounts infra-TAK and Authentik run on (admin, webadmin, akadmin, service accounts) cannot be changed from TDCPC Web. Every change is written to the activity log.
 - **Uploads:** uploaded certificates are checked in a separate process with a time limit. Files that no profile uses are removed after 7 days, and profiles never hold passwords.
 
@@ -145,6 +146,7 @@ installer/
 ├── install-infratak-head.sh, infratak_hooks.py   # the infra-TAK Marketplace edition's installer
 └── build-infratak.sh  # packs that one
 deploy/infra-tak/      # the infra-TAK Marketplace edition: module, page and logo
+deploy/infra-tak-builtin/   # the module for infra-TAK to ship itself
 tdcpc/                 # the app (Python, Flask)
 ├── web.py             # pages and API
 ├── model.py           # package building and opening (same packages as the desktop app)
@@ -152,6 +154,7 @@ tdcpc/                 # the app (Python, Flask)
 ├── revoke.py          # revocation list (CRL)
 ├── access.py, uaf.py  # groups in Authentik and in UserAuthenticationFile.xml
 ├── takserver.py       # TAK Server's files and API
+├── weblog.py          # keeps download codes out of the logs
 ├── links.py, sheets.py, backup.py, store.py, auth.py, pkcs12.py
 ├── frontdoor.py, serve.py   # front door (every request comes in there) and start-up
 └── static/            # web pages, styles, logos and font

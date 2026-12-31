@@ -336,10 +336,89 @@ def _check_server(ctx, settings):
 
 
 def _authentik(ctx, settings):
-    """(address, access key) of Authentik's API, or ('', '')."""
+    """(address, access key) of Authentik's API for this module's own work, or ('', ''). The key is an administrator's:
+    the app never gets it (_app_account)."""
     env = ctx['_get_authentik_env_value']
     token = env(settings, 'AUTHENTIK_TOKEN') or env(settings, 'AUTHENTIK_BOOTSTRAP_TOKEN')
     return (ctx['_get_authentik_api_url'](settings), token) if token else ('', '')
+
+
+# The app gets an Authentik account of its own, with one role that holds these permissions and nothing else. It cannot
+# change or delete users, set passwords, make superusers, or reach applications, flows, tokens and settings. Authentik
+# itself refuses to let it add anyone to a superuser group (Authentik 2026.5.9 and newer).
+ACCOUNT = 'tdcpc-web-service'            # the account's and the role's name; its token is ACCOUNT-api
+PERMISSIONS = ('view_user',              # who is an admin; does a certificate's user exist, and in which groups
+               'add_user',               # a new certificate's user (no password)
+               'view_group',             # TAK Server's channels (the tak_ groups)
+               'add_group',              # a new channel
+               'add_user_to_group', 'remove_user_from_group')      # a user's channels and TAK admin role
+
+
+def _ak_call(ak, method, path, body=None):
+    import urllib.error
+    import urllib.request
+    url, token = ak
+    req = urllib.request.Request(f'{url.rstrip("/")}/api/v3/{path}', method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            raw = r.read()
+        return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Authentik answered HTTP {e.code} on {path.split("?")[0]}') from None
+
+
+def _ak_find(ak, path, field, value):
+    """The row whose field is exactly value: Authentik's filters may match more, or be ignored."""
+    import urllib.parse
+    rows = _ak_call(ak, 'GET', f'{path}?{field}={urllib.parse.quote(value, safe="")}&page_size=100').get('results') or []
+    return next((r for r in rows if r.get(field) == value), None)
+
+
+def _ak_role_permissions(ak, role):
+    rows = _ak_call(ak, 'GET', 'rbac/permissions/?role=%s&page_size=100' % role['pk']).get('results') or []
+    return {'%s.%s' % (r['app_label'], r['codename']) for r in rows}
+
+
+def _app_account(ak):
+    """The app's own Authentik account, its role and its token, made or put right. Returns the token. ak is the
+    console's (address, admin token). Raises: the app is never given the admin token instead."""
+    user = _ak_find(ak, 'core/users/', 'username', ACCOUNT)
+    if user and user.get('type') != 'service_account':
+        raise RuntimeError(f'Authentik has a user named {ACCOUNT} that is not a service account. Rename it, then try again')
+    if not user:
+        user = _ak_call(ak, 'POST', 'core/users/', {
+            'username': ACCOUNT, 'name': 'TDCPC Web', 'type': 'service_account', 'is_active': True,
+            'path': 'goauthentik.io/service-accounts'})
+    elif not user.get('is_active'):
+        _ak_call(ak, 'PATCH', f'core/users/{user["pk"]}/', {'is_active': True})
+    role = _ak_find(ak, 'rbac/roles/', 'name', ACCOUNT) or _ak_call(ak, 'POST', 'rbac/roles/', {'name': ACCOUNT})
+    want, have = {f'authentik_core.{p}' for p in PERMISSIONS}, _ak_role_permissions(ak, role)
+    assigned = f'rbac/permissions/assigned_by_roles/{role["pk"]}'
+    if have - want:
+        _ak_call(ak, 'PATCH', f'{assigned}/unassign/', {'permissions': sorted(have - want)})
+    if want - have:
+        _ak_call(ak, 'POST', f'{assigned}/assign/', {'permissions': sorted(want - have)})
+    if _ak_role_permissions(ak, role) != want:
+        raise RuntimeError(f"the role {ACCOUNT} in Authentik doesn't hold exactly the permissions it should")
+    _ak_call(ak, 'POST', f'rbac/roles/{role["pk"]}/add_user/', {'pk': user['pk']})
+    token = _ak_find(ak, 'core/tokens/', 'identifier', f'{ACCOUNT}-api')
+    if token and token.get('user') != user['pk']:
+        raise RuntimeError(f'Authentik has a token named {ACCOUNT}-api that belongs to somebody else')
+    if not token:
+        _ak_call(ak, 'POST', 'core/tokens/', {'identifier': f'{ACCOUNT}-api', 'intent': 'api', 'user': user['pk'],
+                                              'expiring': False, 'description': 'TDCPC Web'})
+    return _ak_call(ak, 'GET', f'core/tokens/{ACCOUNT}-api/view_key/')['key']
+
+
+def _remove_app_account(ak):
+    user = _ak_find(ak, 'core/users/', 'username', ACCOUNT)
+    if user and user.get('type') == 'service_account':
+        _ak_call(ak, 'DELETE', f'core/users/{user["pk"]}/')        # its token goes with it
+    role = _ak_find(ak, 'rbac/roles/', 'name', ACCOUNT)
+    if role:
+        _ak_call(ak, 'DELETE', f'rbac/roles/{role["pk"]}/')
 
 
 def _group_mode(ctx, coreconfig, ak_token):
@@ -450,9 +529,9 @@ print("yes" if ok else "no")
 '''
 
 
-def _write_config(ctx, s, mode, uaf, create, run_as):
+def _write_config(ctx, s, mode, uaf, create, run_as, app_token):
     """The app's settings file and what this server adds to its docker-compose.yml, as its own installer writes them."""
-    ak_url, ak_token = _authentik(ctx, s)
+    ak_url = _authentik(ctx, s)[0]
     fqdn = s['fqdn'].strip()
     _write_file(ENV_FILE, "# Written by infra-TAK's module. Keep this file private: it holds passwords.\n" + ''.join(
         _env_line(k, v) for k, v in (
@@ -460,8 +539,7 @@ def _write_config(ctx, s, mode, uaf, create, run_as):
             ('TDCPC_DOMAIN', ctx['_get_service_domain'](s, KEY)), ('TDCPC_AUTH', 'authentik'),
             ('TDCPC_PROXY_SECRET', _proxy_secret(ctx)), ('TDCPC_GROUPS', mode),
             ('TDCPC_CERT_CREATE', '1' if create else '0'), ('TDCPC_TAK_RESTART', '1' if create else '0'),
-            ('TDCPC_AK_URL', ak_url if mode == 'authentik' else ''),
-            ('TDCPC_AK_TOKEN', ak_token if mode == 'authentik' else ''),
+            ('TDCPC_AK_URL', ak_url), ('TDCPC_AK_TOKEN', app_token),
             ('TDCPC_TAK_NAME', fqdn), ('TDCPC_TAK_HOST', ctx['_get_service_domain'](s, 'takserver') or fqdn),
             ('TDCPC_TAK_CERT_PASSWORD', ctx['_get_tak_cert_password'](s)))))
     _write_file(os.path.join(INSTALL_DIR, '.env'), _env_line('TAK_REAL', os.path.realpath(TAK_DIR)))
@@ -484,17 +562,25 @@ def _set_up(ctx, coreconfig, say):
     """Builds the container and works out from inside it how it has to run on this server."""
     s = ctx['load_settings']()
     _make_data_dir()
-    mode, uaf = _group_mode(ctx, coreconfig, _authentik(ctx, s)[1])
-    _write_config(ctx, s, mode, uaf, False, '')
+    ak = _authentik(ctx, s)
+    if not ak[1]:
+        raise RuntimeError("Authentik's access key was not found. Deploy Authentik in infra-TAK first")
+    try:
+        app_token = _app_account(ak)
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f"its own limited account couldn't be set up in Authentik ({str(e)[:200]})") from None
+    say('✓ It has its own Authentik account, which can only look up and add users and groups')
+    mode, uaf = _group_mode(ctx, coreconfig, ak[1])
+    _write_config(ctx, s, mode, uaf, False, '', app_token)
     _build(ctx, say)
     look = json.loads(_in_container(ctx, _LOOK, '0:0'))
     create = look['password'] and look['ca']
-    _write_config(ctx, s, mode, uaf, create, '')
+    _write_config(ctx, s, mode, uaf, create, '', app_token)
     owner = '%d:%d' % tuple(look['owner'])
     run_as = ''
     if look['owner'][0] != 0 and _in_container(ctx, _CAN % {'create': create, 'uaf': uaf}, owner) == 'yes':
         run_as = owner
-        _write_config(ctx, s, mode, uaf, create, run_as)
+        _write_config(ctx, s, mode, uaf, create, run_as, app_token)
     _own_data(ctx, run_as or '0:0')
     say('✓ Built. ' + ("It runs as the owner of TAK Server's certificates, not root" if run_as else
                        'It runs as root inside its container, with only the permissions it needs'))
@@ -873,7 +959,14 @@ def uninstall(ctx, job, params):
         steps.append('Removed its Authentik application')
     except Exception as e:  # noqa: BLE001
         steps.append(f'Authentik application not removed: {e}')
-    if os.path.isfile(ENV_FILE):       # it holds TAK Server's certificate password and Authentik's access key
+    try:
+        ak = _authentik(ctx, s)
+        if ak[1]:
+            _remove_app_account(ak)
+            steps.append('Removed its Authentik account')
+    except Exception as e:  # noqa: BLE001
+        steps.append(f'Authentik account {ACCOUNT} not removed: {e}')
+    if os.path.isfile(ENV_FILE):       # it holds TAK Server's certificate password and the app's Authentik token
         os.remove(ENV_FILE)
     return {'success': True, 'steps': steps}
 

@@ -4,7 +4,8 @@
 Two ways to sign in (TDCPC_AUTH, set by the installer):
   authentik  Caddy lets a request through only after Authentik's forward-auth check and hands on
              the user name in X-Authentik-Username (it strips any copy a browser sends). The app
-             then listens on 127.0.0.1 only, so nothing reaches it except through Caddy.
+             then listens on 127.0.0.1 only, so nothing reaches it except through Caddy, and asks
+             Authentik itself whether that user is an admin.
   local      TDCPC Web's own admin accounts (auth.py) and a session cookie. X-Authentik-* headers
              are ignored completely.
 """
@@ -26,7 +27,7 @@ import segno
 from cryptography import x509
 from flask import Flask, Response, abort, jsonify, redirect, request, send_file, send_from_directory, session
 
-from . import __version__, access, backup, certmaker, links, model, pkcs12, revoke, sheets, uaf
+from . import __version__, access, backup, certmaker, links, model, pkcs12, revoke, sheets, uaf, weblog
 from .auth import Admins
 from .store import TAK_PASSWORD, Store, safe_file_name, strip_passwords
 from .takserver import TakServer
@@ -54,10 +55,12 @@ def create_app():
     admins = Admins(data_dir)
     groups_mode = os.environ.get('TDCPC_GROUPS', 'off')    # authentik | file | off
     ak = access.Authentik(os.environ.get('TDCPC_AK_URL', ''), os.environ.get('TDCPC_AK_TOKEN', ''))
+    ak_admins = access.AdminCheck(ak)
     userfile = uaf.UserFile(os.environ.get('TDCPC_UAF', '/tak/UserAuthenticationFile.xml'),
                             os.path.join(data_dir, 'uaf-backups'))
 
     app = Flask(__name__, static_folder=None)
+    app.logger.addFilter(weblog.Hide())
     if os.environ.get('TDCPC_BEHIND_PROXY') == '1':
         # behind Caddy: the client address (used to lock out password guessing) is Caddy's X-Forwarded-For
         from werkzeug.middleware.proxy_fix import ProxyFix
@@ -156,6 +159,18 @@ def create_app():
                 return redirect('/login')
             msg = 'Sign in through Authentik first.' if auth_mode == 'authentik' else 'Sign in first.'
             return Response(msg, 401, mimetype='text/plain')
+        if auth_mode == 'authentik' and not dev_user:
+            # Authentik's own policy lets only admins this far. Checked here as well, so a policy that is
+            # missing or was changed does not make every Authentik user a TAK admin.
+            ok = ak_admins.allowed(user())
+            if ok is None and not ak.available:
+                return Response('TDCPC Web has no Authentik account of its own yet: run its installer again.', 503,
+                                mimetype='text/plain')
+            if ok is None:
+                return Response('Authentik could not confirm that you are an admin. Try again in a minute.', 503,
+                                mimetype='text/plain')
+            if not ok:
+                return Response('TDCPC Web is for members of the "authentik Admins" group.', 403, mimetype='text/plain')
         request.max_content_length = app.config['MAX_CONTENT_LENGTH']   # signed in: full upload limit
         try:
             store.seen(user())
@@ -1599,7 +1614,7 @@ def create_app():
             else:
                 import socket
                 try:
-                    with socket.create_connection(('127.0.0.1', (info.get('ports') or {}).get('ssl') or 8089), timeout=4):
+                    with socket.create_connection((tak.api_host, (info.get('ports') or {}).get('ssl') or 8089), timeout=4):
                         d['up'] = True
                 except OSError:
                     d['up'] = False
@@ -1772,6 +1787,8 @@ def create_app():
         p = _clean_preset(b)
         if not p['name']:
             return jsonify({'errors': ['Give the preset a name.']}), 400
+        if any(access.is_admin_channel(g) for g in p['dirs']):
+            return jsonify({'errors': ['A preset cannot make people TAK Server admins (ROLE_ADMIN is not a channel).']}), 400
         with json_lock:
             rows = [x for x in _jload(presets_path) if x['name'].lower() != p['name'].lower()]
             p.update({'id': secrets.token_hex(6), 'by': user(), 'at': time.time()})
@@ -1846,6 +1863,7 @@ def create_app():
     # own secret link (/kiosk#<id>) with no admin signed in, so the tablet can do nothing but check
     # people in with the kiosk's preset; the server counts the people and stops it at its limit or time.
     KIOSK_ID_LEN = 32
+    KIOSK_MAX, KIOSK_HOURS = 200, 24   # the most people and hours one kiosk may be started for
     KIOSK_ASSETS = {'kiosk.js', 'kiosk.css', 'app.css', 'theme.js', 'patch-160.png', 'favicon.png',
                     'dejavu-sans-mono-bold.ttf'}
 
@@ -1858,6 +1876,10 @@ def create_app():
         return bool(k and not k.get('stopped') and k['used'] < k['max'] and k['until'] > time.time()
                     and _preset(k['preset']))
 
+    def _kiosk_near(k):
+        """Four fifths of its places are used: the admin who started it is told on the Onboard tab."""
+        return k['used'] * 5 >= k['max'] * 4
+
     def _kiosk_count(kid, step, stop=False):
         with json_lock:
             rows = _jload(kiosks_path)
@@ -1869,7 +1891,7 @@ def create_app():
             _jsave(kiosks_path, rows)
 
     def _kiosk_view(k):
-        v = dict(k, live=_kiosk_live(k))
+        v = dict(k, live=_kiosk_live(k), near=_kiosk_near(k))
         if v['live']:
             v['url'] = request.url_root.rstrip('/') + '/kiosk#' + k['id']
             v['qr'] = _svg(v['url'])
@@ -1886,8 +1908,8 @@ def create_app():
         if not p:
             return jsonify({'errors': ['Pick a preset for the kiosk (it decides groups, team, lifetime and the incident).']}), 400
         k = {'id': secrets.token_urlsafe(24), 'preset': p['id'], 'presetName': p['name'],
-             'max': _int(b.get('max'), 20, 1, 500), 'used': 0,
-             'until': time.time() + 3600 * _int(b.get('hours'), 8, 1, 72), 'by': user(), 'at': time.time(), 'stopped': False}
+             'max': _int(b.get('max'), 20, 1, KIOSK_MAX), 'used': 0,
+             'until': time.time() + 3600 * _int(b.get('hours'), 8, 1, KIOSK_HOURS), 'by': user(), 'at': time.time(), 'stopped': False}
         with json_lock:
             rows = _jload(kiosks_path)
             rows.append(k)
@@ -1950,7 +1972,9 @@ def create_app():
             k = next((x for x in rows if x['id'] == kid), None)
             if not _kiosk_live(k):
                 return jsonify({'errors': ['Check-in here has stopped (used up, timed out or stopped by the TAK staff).']}), 400
+            was_near = _kiosk_near(k)
             k['used'] += 1   # counted before the work, so two tablets cannot go over the limit
+            now_near, used, most = _kiosk_near(k), k['used'], k['max']
             _jsave(kiosks_path, rows)
         p = _preset(k['preset'])
         if not p:   # the preset was deleted while the kiosk ran: stop rather than issue a default certificate
@@ -1975,6 +1999,8 @@ def create_app():
                 app.logger.exception('kiosk check-in')
             return jsonify({'errors': ['Your connection could not be made here. Ask the TAK staff for help.']}), 400
         audit('kiosk onboarded %s (%s)' % (r['user'], callsign), k.get('by'))
+        if now_near and not was_near:
+            audit('kiosk near its limit: %d of %d people (preset %s)' % (used, most, k['presetName']), k.get('by'))
         lk = r['link']   # only what the screen shows: the two QR codes and the short address
         return jsonify({'link': {'qrAtak': lk['qrAtak'], 'qrUrl': lk['qrUrl'], 'short': lk['short']}, 'callsign': callsign})
 

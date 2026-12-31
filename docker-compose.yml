@@ -5,12 +5,15 @@ name: tdcpc-web
 services:
   tdcpc-web:
     build: .
-    image: tdcpc-web:2.0.5
+    image: tdcpc-web:2.0.6
     container_name: tdcpc-web
     restart: unless-stopped
     # Host network so the app can reach TAK Server's admin port on 127.0.0.1:8443.
     # The app itself listens on 127.0.0.1 only; Caddy (with Authentik) is the way in.
     network_mode: host
+    # The installer replaces this with the owner of TAK Server's certificates wherever that account can do
+    # everything the app needs. The permission below then has no effect.
+    user: "0:0"
     env_file: tdcpc-web.env
     volumes:
       - ./data:/data

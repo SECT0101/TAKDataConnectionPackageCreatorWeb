@@ -2,6 +2,16 @@
 
 TDCPC Web versions. Newest first.
 
+## 2.0.6
+Update recommended for every server with Authentik. Run the new installer once: the Update button alone doesn't bring the first fix.
+
+- Security: with Authentik, the app has its own limited account instead of Authentik's admin token.
+- Security: with Authentik, the app checks for itself that whoever opens it is an admin.
+- Security: a preset can no longer make people TAK Server admins.
+- Security: the secret codes of download links no longer show up in the logs.
+- Kiosk: at most 200 people and 24 hours (was 500 and 72), with a warning when one is almost full.
+- A module for infra-TAK to ship itself is in `deploy/infra-tak-builtin`.
+
 ## 2.0.5
 The app works as before, and only the infra-TAK Marketplace edition changes. Run its new installer once: the Update button doesn't bring this fix.
 

@@ -112,6 +112,7 @@ class UserFile:
             dirs = {k.strip(): v for k, v in groups.items() if k and k.strip() and v in ('both', 'in', 'out')}
         else:
             dirs = {g.strip(): None for g in groups or [] if g and g.strip()}   # None: keep its direction
+        dirs = {k: v for k, v in dirs.items() if k.upper() != ADMIN}   # the role is given with admin, never as a group
         groups = sorted(dirs, key=str.lower)
         bad = [g for g in groups if not _GROUP_RE.match(g)]
         if bad:

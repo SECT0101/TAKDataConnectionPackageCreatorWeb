@@ -1161,11 +1161,21 @@ async function rosterRun(file) {
     good.length ? [{ text: 'Print ' + good.length + ' cards', primary: true, action: () => { printCards(good.map(x => cardOf(x.result))); } }, { text: 'Close' }] : [{ text: 'Close' }]);
 }
 
+// tells the admin who started a kiosk when four fifths of its places are used
+async function refreshKioskNote() {
+  let near = [];
+  try { near = (await api('GET', '/api/kiosks')).filter(k => k.near && !k.stopped && k.until * 1000 > Date.now()); } catch (_) { return; }
+  const n = $('#ob-kiosk-note');
+  n.hidden = !near.length;
+  n.textContent = near.map(k => 'Kiosk "' + k.presetName + '" has checked in ' + k.used + ' of ' + k.max + ' people'
+    + (k.live ? '.' : ' and has stopped.')).join(' ') + (near.length ? ' If that is more than you expect, stop it under Kiosk mode.' : '');
+}
+
 async function kioskDialog() {
   if (!presets.length) { dialog('Kiosk mode', el('p', { text: 'Save an onboarding preset first: the kiosk uses it for groups, team, lifetime and incident.' })); return; }
   const pre = el('select', {}, presets.map(p => el('option', { value: p.id, text: p.name, selected: p.id === $('#ob-preset').value })));
-  const max = el('input', { type: 'number', class: 'port', min: 1, max: 500, value: 20 });
-  const hrs = el('select', {}, [[2, '2 hours'], [8, '8 hours'], [24, '24 hours'], [72, '3 days']].map(([v, t]) => el('option', { value: v, text: t, selected: v === 8 })));
+  const max = el('input', { type: 'number', class: 'port', min: 1, max: 200, value: 20 });
+  const hrs = el('select', {}, [[2, '2 hours'], [8, '8 hours'], [24, '24 hours']].map(([v, t]) => el('option', { value: v, text: t, selected: v === 8 })));
   let list = [];
   try { list = (await api('GET', '/api/kiosks')).filter(k => k.live); } catch (_) {}
   let made = null;
@@ -1211,6 +1221,7 @@ async function testCert(ref, name) {
 function bindOnboard() {
   bindTheme();
   refreshStrip(); setInterval(refreshStrip, 60000);
+  refreshKioskNote(); setInterval(refreshKioskNote, 60000);
   $('#ob-user').addEventListener('input', debounce(obUserChanged, 250));
   $('#ob-go').addEventListener('click', obGo);
   $('#ob-preset').addEventListener('change', () => { $('#ob-preset-del').disabled = !$('#ob-preset').value; applyPreset(presets.find(p => p.id === $('#ob-preset').value)); });

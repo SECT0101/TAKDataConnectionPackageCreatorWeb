@@ -12,6 +12,8 @@ TAK Portal does after a group edit) so live connections get the change without r
 """
 import json
 import re
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -26,6 +28,60 @@ class AccessError(Exception):
     pass
 
 
+def is_admin_channel(name):
+    """Whether a channel name is really TAK Server's admin role (tak_ROLE_ADMIN), which is only ever
+    given with the admin switch, never as a channel."""
+    return split((name or '').strip())[0].strip().lower() == ADMIN_GROUP[len(PREFIX):].lower()
+
+
+class AdminCheck:
+    """Whether a signed-in Authentik user may use TDCPC Web: active, and a superuser or a member of
+    'authentik Admins', as infra-TAK's own console decides it. Authentik's API is asked, not the
+    X-Authentik-Groups header: that joins the names with "|", which a group name may hold itself.
+
+    An answer counts for RECHECK seconds. When Authentik gives none, only someone it confirmed within
+    the last HOLD seconds stays in."""
+    GROUP = 'authentik Admins'
+    RECHECK, RETRY, HOLD = 60, 10, 900
+
+    def __init__(self, ak):
+        self.ak = ak
+        self._lock = threading.Lock()
+        self._seen = {}    # user name -> (answer, when, when Authentik last said yes)
+
+    def _ask(self, name):
+        """True, False, or None when Authentik gave no usable answer."""
+        try:
+            d = self.ak._call('GET', 'core/users/?username=%s&include_groups=true'
+                              % urllib.parse.quote(name, safe=''), timeout=5)
+            # the exact name: Authentik ignores a filter it does not know and then lists everybody
+            u = next((u for u in d['results'] if u.get('username') == name), None)
+            if u is None or u.get('is_active') is not True:
+                return False
+            return u.get('is_superuser') is True or self.GROUP in self.ak.group_names(u)
+        except (AccessError, ValueError, KeyError, TypeError, AttributeError):
+            return None
+
+    def allowed(self, name):
+        """True, False, or None (not confirmed: keep the page closed and say why)."""
+        if not name or not self.ak.available:
+            return False if not name else None
+        with self._lock:
+            answer, at, yes = self._seen.get(name, (None, 0, 0))
+        now = time.time()
+        if not at or now - at >= (self.RETRY if answer is None else self.RECHECK):
+            answer = self._ask(name)
+            now = time.time()
+            yes = now if answer else (0 if answer is False else yes)
+            with self._lock:
+                if len(self._seen) > 512:
+                    self._seen.clear()
+                self._seen[name] = (answer, now, yes)
+        if answer is None and yes and now - yes < self.HOLD:
+            return True
+        return answer
+
+
 class Authentik:
     def __init__(self, url, token):
         self.url = (url or '').rstrip('/')
@@ -35,13 +91,13 @@ class Authentik:
     def available(self):
         return bool(self.url and self.token)
 
-    def _call(self, method, path, body=None):
+    def _call(self, method, path, body=None, timeout=20):
         req = urllib.request.Request(self.url + '/api/v3/' + path, method=method,
                                      data=json.dumps(body).encode() if body is not None else None,
                                      headers={'Authorization': 'Bearer ' + self.token, 'Accept': 'application/json',
                                               'Content-Type': 'application/json'})
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 raw = r.read()
                 return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
@@ -160,7 +216,7 @@ def apply(ak, cn, channels, admin):
     if not st['user']:
         raise AccessError('There is no Authentik user named %s. Create the user (for example in TAK Portal) first.' % cn)
     groups = ak.tak_groups()
-    want = {PREFIX + c for c in channels or [] if PREFIX + c in groups and PREFIX + c != ADMIN_GROUP}
+    want = {PREFIX + c for c in channels or [] if PREFIX + c in groups and not is_admin_channel(c)}
     if admin:
         if ADMIN_GROUP not in groups:
             raise AccessError('The %s group does not exist in Authentik.' % ADMIN_GROUP)
@@ -203,7 +259,7 @@ def apply_dirs(ak, cn, dirs, admin):
         want.add(name)
     for ch, d in (dirs or {}).items():
         ch = (ch or '').strip()
-        if not ch or d not in ('both', 'in', 'out'):
+        if not ch or d not in ('both', 'in', 'out') or is_admin_channel(ch):
             continue
         v = var.get(ch, {'both': None, 'in': None, 'out': None})
         if d == 'both':

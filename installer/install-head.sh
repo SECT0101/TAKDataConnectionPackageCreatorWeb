@@ -210,6 +210,95 @@ sys.exit(10 if changed else 0)
 PY
 }
 
+# TDCPC Web's own Authentik account: one role with the permissions below and nothing else, so the app never
+# holds Authentik's administrator token. "install" makes it or puts it right and prints its token; "uninstall"
+# removes it. The infra-TAK Marketplace module (deploy/infra-tak/modules/tdcpc.py) does the same.
+authentik_account() {  # authentik_account install|uninstall
+  AK_TOKEN="$AK_TOKEN" AK_URL="http://$AK_UP" python3 - "$1" <<'PY'
+import json, os, sys, urllib.error, urllib.parse, urllib.request
+ACCOUNT = 'tdcpc-web-service'            # the account's and the role's name; its token is ACCOUNT-api
+PERMISSIONS = ('view_user',              # who is an admin; does a certificate's user exist, and in which groups
+               'add_user',               # a new certificate's user (no password)
+               'view_group',             # TAK Server's channels (the tak_ groups)
+               'add_group',              # a new channel
+               'add_user_to_group', 'remove_user_from_group')      # a user's channels and TAK admin role
+
+
+def _ak_call(ak, method, path, body=None):
+    url, token = ak
+    req = urllib.request.Request(f'{url}/api/v3/{path}', method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            raw = r.read()
+        return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Authentik answered HTTP {e.code} on {path.split("?")[0]}') from None
+
+
+def _ak_find(ak, path, field, value):
+    """The row whose field is exactly value: Authentik's filters may match more, or be ignored."""
+    rows = _ak_call(ak, 'GET', f'{path}?{field}={urllib.parse.quote(value, safe="")}&page_size=100').get('results') or []
+    return next((r for r in rows if r.get(field) == value), None)
+
+
+def _ak_role_permissions(ak, role):
+    rows = _ak_call(ak, 'GET', 'rbac/permissions/?role=%s&page_size=100' % role['pk']).get('results') or []
+    return {'%s.%s' % (r['app_label'], r['codename']) for r in rows}
+
+
+def _app_account(ak):
+    """The app's own Authentik account, its role and its token, made or put right. Returns the token. ak is the
+    console's (address, admin token). Raises: the app is never given the admin token instead."""
+    user = _ak_find(ak, 'core/users/', 'username', ACCOUNT)
+    if user and user.get('type') != 'service_account':
+        raise RuntimeError(f'Authentik has a user named {ACCOUNT} that is not a service account. Rename it, then try again')
+    if not user:
+        user = _ak_call(ak, 'POST', 'core/users/', {
+            'username': ACCOUNT, 'name': 'TDCPC Web', 'type': 'service_account', 'is_active': True,
+            'path': 'goauthentik.io/service-accounts'})
+    elif not user.get('is_active'):
+        _ak_call(ak, 'PATCH', f'core/users/{user["pk"]}/', {'is_active': True})
+    role = _ak_find(ak, 'rbac/roles/', 'name', ACCOUNT) or _ak_call(ak, 'POST', 'rbac/roles/', {'name': ACCOUNT})
+    want, have = {f'authentik_core.{p}' for p in PERMISSIONS}, _ak_role_permissions(ak, role)
+    assigned = f'rbac/permissions/assigned_by_roles/{role["pk"]}'
+    if have - want:
+        _ak_call(ak, 'PATCH', f'{assigned}/unassign/', {'permissions': sorted(have - want)})
+    if want - have:
+        _ak_call(ak, 'POST', f'{assigned}/assign/', {'permissions': sorted(want - have)})
+    if _ak_role_permissions(ak, role) != want:
+        raise RuntimeError(f"the role {ACCOUNT} in Authentik doesn't hold exactly the permissions it should")
+    _ak_call(ak, 'POST', f'rbac/roles/{role["pk"]}/add_user/', {'pk': user['pk']})
+    token = _ak_find(ak, 'core/tokens/', 'identifier', f'{ACCOUNT}-api')
+    if token and token.get('user') != user['pk']:
+        raise RuntimeError(f'Authentik has a token named {ACCOUNT}-api that belongs to somebody else')
+    if not token:
+        _ak_call(ak, 'POST', 'core/tokens/', {'identifier': f'{ACCOUNT}-api', 'intent': 'api', 'user': user['pk'],
+                                              'expiring': False, 'description': 'TDCPC Web'})
+    return _ak_call(ak, 'GET', f'core/tokens/{ACCOUNT}-api/view_key/')['key']
+
+
+def _remove_app_account(ak):
+    user = _ak_find(ak, 'core/users/', 'username', ACCOUNT)
+    if user and user.get('type') == 'service_account':
+        _ak_call(ak, 'DELETE', f'core/users/{user["pk"]}/')        # its token goes with it
+    role = _ak_find(ak, 'rbac/roles/', 'name', ACCOUNT)
+    if role:
+        _ak_call(ak, 'DELETE', f'rbac/roles/{role["pk"]}/')
+
+
+try:
+    ak = (os.environ['AK_URL'], os.environ['AK_TOKEN'])
+    if sys.argv[1] == 'install':
+        print(_app_account(ak))
+    else:
+        _remove_app_account(ak)
+except Exception as e:
+    sys.exit(f'Authentik: {str(e)[:300]}')
+PY
+}
+
 restart_outpost() {  # restart_outpost "why"
   local c
   c=$(docker ps --format '{{.Names}}' | grep -E '^authentik[-_]server' | head -1 || true)
@@ -249,6 +338,11 @@ if [ "$UNINSTALL" -eq 1 ]; then
     set +e; authentik uninstall; rc=$?; set -e
     [ $rc -eq 10 ] && restart_outpost "drop the removed site"
     [ $rc -ne 0 ] && [ $rc -ne 10 ] && warn "Authentik clean-up did not finish (remove the \"$AK_NAME\" application by hand)"
+  fi
+  if [ -n "$AKENV" ] && [ -n "$(env_get "$APP_DIR/tdcpc-web.env" TDCPC_AK_TOKEN)" ]; then
+    AK_TOKEN=$(env_get "$AKENV" AUTHENTIK_BOOTSTRAP_TOKEN)
+    if authentik_account uninstall; then ok "Authentik account removed"
+    else warn "remove the tdcpc-web-service account and role in Authentik by hand"; fi
   fi
   if [ -f /etc/systemd/system/tdcpc-web-tak-restart.path ]; then
     systemctl disable --now tdcpc-web-tak-restart.path >/dev/null 2>&1
@@ -422,6 +516,13 @@ fi
 # ---------------------------------------------------------------- app
 
 step "Installing the app"
+# the app's own Authentik account, before anything of an earlier install is changed
+APP_AK_TOKEN=""
+if [ "$AUTH" = authentik ] || [ "$GRP_MODE" = authentik ]; then
+  APP_AK_TOKEN=$(authentik_account install) && [ -n "$APP_AK_TOKEN" ] \
+    || die "TDCPC Web's own Authentik account could not be set up (the line above says why). Nothing was changed"
+  ok "Authentik: its own account, which can only look up and add users and groups"
+fi
 install -d -m 755 "$APP_DIR"
 install -d -m 700 "$APP_DIR/data"
 PAYLOAD_LINE=$(awk '/^__TDCPC_PAYLOAD_BELOW__$/ {print NR + 1; exit 0}' "$0")
@@ -482,8 +583,8 @@ TDCPC_PROXY_SECRET=$PROXY_SECRET
 TDCPC_GROUPS=$GRP_MODE
 TDCPC_CERT_CREATE=$CERT_CREATE
 TDCPC_TAK_RESTART=$TAK_RESTART
-TDCPC_AK_URL=$([ "$GRP_MODE" = authentik ] && echo "http://$AK_UP")
-TDCPC_AK_TOKEN=$([ "$GRP_MODE" = authentik ] && echo "$AK_TOKEN")
+TDCPC_AK_URL=$([ -n "$APP_AK_TOKEN" ] && echo "http://$AK_UP")
+TDCPC_AK_TOKEN=$APP_AK_TOKEN
 TDCPC_FW=$FW
 TDCPC_TAK_NAME=$TAK_NAME
 TDCPC_TAK_HOST=$TAK_HOST

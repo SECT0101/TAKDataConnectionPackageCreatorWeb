@@ -19,6 +19,7 @@ SOCKET = '/tmp/tdcpc-web.sock'
 def gunicorn_cmd(bind):
     return [sys.executable, '-m', 'gunicorn', '--no-control-socket', '--bind', bind, '--workers', '1',
             '--threads', '8', '--timeout', '900', '--worker-tmp-dir', '/dev/shm', '--access-logfile', '-',
+            '--logger-class', 'tdcpc.weblog.Logger',
             '--access-logformat', '%({x-forwarded-for}i)s %(t)s "%(m)s %(U)s %(H)s" %(s)s %(B)s',
             'tdcpc.web:create_app()']
 
