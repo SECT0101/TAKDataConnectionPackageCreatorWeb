@@ -32,8 +32,8 @@ NAME = 'Data Connection Package Creator'
 PRODUCT = 'TDCPC Web'       # what the app calls itself
 GH_REPO = 'SECT0101/TAKDataConnectionPackageCreatorWeb'      # where Update and Check look for the newest release
 REPO = f'https://github.com/{GH_REPO}.git'
-TAG = 'v2.0.5'
-SHA = '6b51163ceb3b4a1e642ca2a17d059aafa0ad0b2c'  # the commit TAG points to
+TAG = 'v2.0.6'
+SHA = 'edc8b78bb4177121a479c219af26b495a4d474e5'  # the commit TAG points to
 CHANNEL = 'release'           # the only update channel for now: GitHub's newest published release (not a pre-release)
 RELEASE_TAG_RE = re.compile(r'^v(\d+\.\d+\.\d+)$')
 VERSION_RE = re.compile(r'''(?m)^__version__\s*=\s*["'](\d+\.\d+\.\d+)["']\s*$''')
